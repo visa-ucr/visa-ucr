@@ -381,14 +381,14 @@ try {
           );
         }
         if (id === "events") {
-          assert.equal(await rail.locator("img").count(), 4);
-          assert.equal(await rail.locator(".read-story").count(), 4);
+          assert.equal(await rail.locator("img").count(), 5);
+          assert.equal(await rail.locator(".read-story").count(), 5);
           assert.equal(await section.locator(".upcoming time").count(), 0);
           assert.deepEqual(
             await rail
               .locator("time")
               .evaluateAll((nodes) => nodes.map((n) => n.dateTime)),
-            ["2026-11-25", "2026"],
+            ["2026", "2026-11-25", "2026"],
           );
           assert.equal(await rail.locator('img[src$="full-moon-480.webp"]').count(), 1);
           assert.ok(!(await section.innerText()).includes("2027"));
@@ -407,7 +407,7 @@ try {
         await shot(id + "-" + lang);
         assert.equal(
           await rail.locator("li").count(),
-          id === "stories" ? 6 : 4,
+          id === "stories" ? 6 : 5,
         );
         assert.ok(
           await start.isDisabled(),
@@ -420,12 +420,14 @@ try {
           const names =
             lang === "vi"
               ? [
+                  "Gian hàng VISA UCR 2026",
                   "VISA Friendsgiving 2026",
                   "Tết Về Nhà 6",
                   "Đêm Hội Trăng Rằm",
                   "Tết cùng Lãnh sự quán",
                 ]
               : [
+                  "Tabling 2026",
                   "VISA Friendsgiving 2026",
                   "Tết Về Nhà 6",
                   "Full Moon Festival Night",
@@ -437,10 +439,12 @@ try {
                 document.querySelector("dialog h2")?.textContent === title,
               name,
             );
-            assert.equal(await reader.locator("li").count(), 5);
+            assert.equal(await reader.locator(".highlights li").count(), i === 0 ? 3 : 5);
+            const photos = reader.locator(".event-gallery img");
+            assert.equal(await photos.count(), [3, 3, 4, 0, 0][i]);
             assert.equal(await reader.locator(".event-copy p").count(), 2);
-            await reader.locator("img").evaluate((img) => img.decode());
-            if (i === 2)
+            await reader.locator("figure img").evaluate((img) => img.decode());
+            if (i === 3)
               assert.equal(await reader.locator('img[src$="star-lanterns-480.webp"]').count(), 1);
             assert.ok(
               await reader.evaluate(
@@ -453,9 +457,8 @@ try {
             else await page.keyboard.press("ArrowRight");
           }
           await page.waitForFunction(
-            () =>
-              document.querySelector("dialog h2")?.textContent ===
-              "VISA Friendsgiving 2026",
+            (title) => document.querySelector("dialog h2")?.textContent === title,
+            names[0],
           );
           await page.keyboard.press("ArrowLeft");
           await page.waitForFunction(
@@ -611,7 +614,7 @@ try {
           return top >= -1 && top < innerHeight / 2;
         }, id);
         if (id === "events") {
-          assert.equal(await page.locator("#events time").count(), 2);
+          assert.equal(await page.locator("#events time").count(), 3);
         } else {
           await page
             .locator("#" + id + " img")

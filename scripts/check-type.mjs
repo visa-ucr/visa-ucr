@@ -116,10 +116,12 @@ try {
     javaScriptEnabled: false,
   });
   await page.goto(url + "/#events");
-  assert.equal(await page.locator("#events details").count(), 4);
-  for (const item of await page.locator("#events details").all()) {
+  const details = page.locator("#events details");
+  assert.equal(await details.count(), 5);
+  for (const [index, item] of (await details.all()).entries()) {
     await item.locator("summary").click();
-    assert.equal(await item.locator(".highlights li:visible").count(), 5);
+    assert.equal(await item.locator(".highlights li:visible").count(), index === 0 ? 3 : 5);
+    assert.equal(await item.locator(".event-gallery img:visible").count(), [3, 3, 4, 0, 0][index]);
     await item.locator("summary").click();
   }
   await page.locator("#events summary").first().click();
