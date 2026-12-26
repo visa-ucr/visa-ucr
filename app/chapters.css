@@ -545,6 +545,9 @@ h2 em {
   --curve: 3px;
   overflow: hidden;
 }
+.event-cover {
+  object-position: center 72%;
+}
 #events .rail .category,
 .event-reader .category {
   line-height: 1.55;
@@ -690,12 +693,37 @@ html:has(.event-reader[open]) {
 .event-copy p {
   margin-top: 14px;
 }
+.event-gallery {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+details .event-gallery {
+  margin-top: 18px;
+}
+.event-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.event-gallery-grid a,
+.event-gallery-grid img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+.event-gallery-grid img {
+  height: auto;
+}
 .highlights {
   grid-column: 1/-1;
   line-height: 1.55;
   text-wrap: pretty;
 }
-.highlights h3 {
+.highlights h3,
+.event-gallery h3 {
   margin: 0 0 12px;
   padding-top: 18px;
   border-top: 1px solid var(--rule);
@@ -718,6 +746,9 @@ details .highlights {
 @media (min-width: 841px) {
   .event-reader article {
     row-gap: 24px;
+  }
+  .event-reader .event-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .event-reader .highlights ul {
     display: grid;
@@ -805,14 +836,17 @@ details .highlights {
   #events .arriving > li:nth-child(4) {
     animation-delay: 270ms;
   }
-  #events .rail img {
+  #events .arriving > li:nth-child(5) {
+    animation-delay: 360ms;
+  }
+  #events .rail > li > .arch img {
     transition: transform 520ms var(--settle);
   }
-  #events li:has(:focus-visible) img {
+  #events .rail > li:has(:focus-visible) > .arch img {
     transform: scale(1.06);
   }
   @media (hover: hover) and (pointer: fine) {
-    #events li:hover img {
+    #events .rail > li:hover > .arch img {
       transform: scale(1.06);
     }
   }

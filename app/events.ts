@@ -11,19 +11,117 @@ type Story = {
   detailAlt?: string;
 };
 
+type EventPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: { en: string; vi: string };
+};
+
 export type ClubEvent = {
   art: string;
   detailArt?: string;
   date?: string;
+  cover?: Omit<EventPhoto, "alt">;
+  photos?: EventPhoto[];
   en: Story;
   vi: Story;
 };
 
 export const events: ClubEvent[] = [
   {
+    art: "tabling-2026",
+    date: "2026",
+    cover: {
+      src: "/event-tabling-2026-cover.jpg",
+      width: 900,
+      height: 1200,
+    },
+    photos: [
+      {
+        src: "/event-tabling-2026-group.jpg",
+        width: 900,
+        height: 1200,
+        alt: {
+          en: "Three people pose inside the VISA photo frame beside a purple canopy",
+          vi: "Ba bạn tạo dáng trong khung ảnh VISA bên cạnh mái che màu tím",
+        },
+      },
+      {
+        src: "/event-tabling-2026-frame-booth.jpg",
+        width: 900,
+        height: 1200,
+        alt: {
+          en: "Two people smile inside the VISA frame at the club booths",
+          vi: "Hai bạn mỉm cười trong khung ảnh VISA tại khu gian hàng",
+        },
+      },
+      {
+        src: "/event-tabling-2026-frame-walkway.jpg",
+        width: 900,
+        height: 1200,
+        alt: {
+          en: "Two visitors hold the VISA photo frame along the walkway",
+          vi: "Hai bạn cầm khung ảnh VISA trên lối đi giữa các gian hàng",
+        },
+      },
+    ],
+    en: {
+      title: "Tabling 2026",
+      meta: "2026 · UC Riverside",
+      summary: "VISA UCR met students at its campus table and invited visitors to take photos with the club’s handmade frame.",
+      paragraphs: [
+        "VISA UCR set up alongside other campus organizations for Tabling 2026. Students stopping by could meet club members and learn more about the Vietnamese student community at UCR.",
+        "The club brought a handmade photo frame to the table. Visitors took turns posing with it, leaving the club with a record of the people who stopped to say hello.",
+      ],
+      highlights: ["Campus outreach", "Meeting club members", "Photos with the VISA frame"],
+      alt: "Students visiting outdoor club booths under trees and colorful canopies",
+    },
+    vi: {
+      title: "Gian hàng VISA UCR 2026",
+      meta: "2026 · UC Riverside",
+      summary: "VISA UCR gặp gỡ sinh viên tại gian hàng trong trường và mời các bạn chụp hình cùng khung ảnh do hội tự làm.",
+      paragraphs: [
+        "Trong buổi Tabling 2026, VISA UCR mở gian hàng cùng các hội sinh viên khác trong trường. Các bạn ghé qua có dịp làm quen với thành viên của hội và tìm hiểu thêm về cộng đồng sinh viên Việt tại UCR.",
+        "Hội mang theo một khung ảnh tự làm để các bạn chụp hình. Những tấm ảnh lưu lại khoảnh khắc của các bạn đã ghé gian hàng chào hỏi và làm quen.",
+      ],
+      highlights: ["Giao lưu trong trường", "Làm quen với thành viên của hội", "Chụp hình cùng khung ảnh VISA"],
+      alt: "Sinh viên ghé các gian hàng ngoài trời dưới bóng cây và những mái che nhiều màu",
+    },
+  },
+  {
     art: "friendsgiving",
     detailArt: "potluck",
     date: "2026-11-25",
+    photos: [
+      {
+        src: "/event-friendsgiving-2026-group.jpg",
+        width: 1200,
+        height: 900,
+        alt: {
+          en: "Friendsgiving guests pose together beside the potluck table",
+          vi: "Các bạn chụp ảnh chung bên bàn tiệc Friendsgiving",
+        },
+      },
+      {
+        src: "/event-friendsgiving-2026-gathering.jpg",
+        width: 1200,
+        height: 900,
+        alt: {
+          en: "Guests gather and chat before the Friendsgiving meal",
+          vi: "Các bạn tụ họp và trò chuyện trước bữa tiệc Friendsgiving",
+        },
+      },
+      {
+        src: "/event-friendsgiving-2026-potluck-table.jpg",
+        width: 900,
+        height: 1200,
+        alt: {
+          en: "Shared dishes and plates set out for the Friendsgiving potluck",
+          vi: "Các món ăn góp chung và đĩa được bày sẵn cho bữa tiệc Friendsgiving",
+        },
+      },
+    ],
     en: {
       title: "VISA Friendsgiving 2026",
       meta: "November 25, 2026 · 6–9 PM",
@@ -67,6 +165,44 @@ export const events: ClubEvent[] = [
   {
     art: "lanterns",
     detailArt: "speakers",
+    photos: [
+      {
+        src: "/event-tet-ve-nha-6-1.jpg",
+        width: 960,
+        height: 1200,
+        alt: {
+          en: "Tết Về Nhà 2026 recap collage with red lanterns and portraits of guests",
+          vi: "Ảnh tổng kết Tết Về Nhà 2026 với đèn lồng đỏ và chân dung khách tham dự",
+        },
+      },
+      {
+        src: "/event-tet-ve-nha-6-2.jpg",
+        width: 960,
+        height: 1200,
+        alt: {
+          en: "A collage of guests in áo dài, a lion dance, and food shared at the celebration",
+          vi: "Ảnh ghép khách mặc áo dài, múa lân và bữa ăn chung tại buổi đón Tết",
+        },
+      },
+      {
+        src: "/event-tet-ve-nha-6-3.jpg",
+        width: 960,
+        height: 1200,
+        alt: {
+          en: "A collage of the presenters, families and VISA UCR members ringing in the New Year",
+          vi: "Ảnh ghép người dẫn chương trình, các gia đình và thành viên VISA UCR cùng đón năm mới",
+        },
+      },
+      {
+        src: "/event-tet-ve-nha-6-4.jpg",
+        width: 960,
+        height: 1200,
+        alt: {
+          en: "A group portrait beneath the red Tết backdrop, framed by smaller photos from the gathering",
+          vi: "Ảnh chụp chung trước phông Tết màu đỏ, bên cạnh những ảnh nhỏ từ buổi sum họp",
+        },
+      },
+    ],
     en: {
       title: "Tết Về Nhà 6",
       meta: "Lunar New Year · Irvine",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   useEffect,
   useLayoutEffect,
@@ -219,6 +220,8 @@ export function Collections({ language }: { language: Language }) {
             <li
               key={item.art}
               onKeyDown={(e) => {
+                if (e.target instanceof HTMLElement && e.target.closest(".event-gallery"))
+                  return;
                 if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key))
                   return;
                 e.preventDefault();
@@ -257,6 +260,7 @@ export function Collections({ language }: { language: Language }) {
                 <details>
                   <summary className="read-story">{t.read}</summary>
                   <EventText item={item} language={language} />
+                  <EventGallery item={item} language={language} />
                   <Highlights item={item} language={language} />
                 </details>
               )}
@@ -344,6 +348,7 @@ export function Collections({ language }: { language: Language }) {
               </h2>
               <EventText item={current} language={language} />
             </div>
+            <EventGallery item={current} language={language} />
             <Highlights item={current} language={language} />
           </article>
         )}
@@ -370,11 +375,20 @@ function EventImage({
   const name = detail && item.detailArt ? item.detailArt : item.art;
   return (
     <div className="arch">
-      <Photo
-        small
-        name={name}
-        alt={detail && story.detailAlt ? story.detailAlt : story.alt}
-      />
+      {item.cover ? (
+        <Image
+          {...item.cover}
+          className="event-cover"
+          alt={story.alt}
+          unoptimized
+        />
+      ) : (
+        <Photo
+          small
+          name={name}
+          alt={detail && story.detailAlt ? story.detailAlt : story.alt}
+        />
+      )}
     </div>
   );
 }
@@ -396,6 +410,25 @@ function EventText({ item, language }: EntryProps) {
         <p key={paragraph}>{paragraph}</p>
       ))}
     </div>
+  );
+}
+
+function EventGallery({ item, language }: EntryProps) {
+  if (!item.photos?.length) return null;
+
+  return (
+    <section className="event-gallery">
+      <h3>{copy[language].eventPhotos}</h3>
+      <ul className="event-gallery-grid">
+        {item.photos.map(({ src, width, height, alt }) => (
+          <li key={src}>
+            <a href={src} target="_blank" rel="noopener">
+              <Image unoptimized src={src} width={width} height={height} alt={alt[language]} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
