@@ -1,0 +1,50 @@
+name: Deploy VISA UCR
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visa-ucr-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'visa-ucr/visa-ucr' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://visaucr.com
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Check source and restore verified website photos
+        run: |
+          npm ci
+          npm run lint
+          node scripts/setup-photos.mjs
+          npm run typecheck
+      - name: Prepare production files
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          cp -R app public package.json package-lock.json next.config.ts postcss.config.mjs tsconfig.json vercel.json "$RUNNER_TEMP/site/"
+          npm install --prefix "$RUNNER_TEMP/cli" vercel@58.4.4 --no-fund --no-audit
+      - name: Deploy to Vercel
+        env:
+          VERCEL_ORG_ID: team_fUPsUMVYnlQhgEPC7YcVrZD1
+          VERCEL_PROJECT_ID: prj_Lz2s7OCLpFfT78tbfau4CUTE4a5z
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/cli/node_modules/.bin/vercel" deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Verify public site
+        run: |
+          curl --retry 3 -fsSL https://visaucr.com/ -o "$RUNNER_TEMP/home.html"
+          grep -q 'VISA UCR' "$RUNNER_TEMP/home.html"
+          curl -fsS https://visaucr.com/club-preview/full-moon-480.webp -o /dev/null

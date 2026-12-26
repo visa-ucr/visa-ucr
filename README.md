@@ -31,4 +31,8 @@ npm run start -- -p 3253
 
 With the server running, use a second terminal to run `npm test` and `node scripts/check-motion.mjs`. Both use installed Google Chrome. Check both languages and phone layouts before opening a pull request.
 
-Production deployment is managed separately. Pushing a commit does not publish the website.
+## Publish to visaucr.com
+
+Merge reviewed changes into `main`. Open [Deploy VISA UCR](https://github.com/visa-ucr/visa-ucr/actions/workflows/deploy.yml), select **Run workflow**, choose **main** and run it. Check the green result and visit the site. Pushes and pull requests do not publish automatically.
+
+The production environment accepts only main. Keep the project-scoped Vercel token in its `VERCEL_TOKEN` secret. Review workflow changes carefully before merging. The photo setup reads the current live site, so keep an independent backup of the web assets.
