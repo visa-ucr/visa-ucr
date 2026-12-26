@@ -121,7 +121,9 @@ header .brand img {
   top: -566%;
 }
 footer .brand img {
-  border-radius: 14px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 16px;
 }
 nav {
   gap: clamp(18px, 3vw, 54px);
