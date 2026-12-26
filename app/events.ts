@@ -1,0 +1,197 @@
+// Dates describe only what the club's bilingual event notes establish.
+// Separate archive captions keep editorial images distinct from event facts.
+type Story = {
+  title: string;
+  meta: string;
+  summary: string;
+  paragraphs: string[];
+  highlights: string[];
+  alt: string;
+  caption?: string;
+  detailAlt?: string;
+};
+
+export type ClubEvent = {
+  art: string;
+  detailArt?: string;
+  date?: string;
+  en: Story;
+  vi: Story;
+};
+
+export const events: ClubEvent[] = [
+  {
+    art: "friendsgiving",
+    detailArt: "potluck",
+    date: "2026-11-25",
+    en: {
+      title: "VISA Friendsgiving 2026",
+      meta: "November 25, 2026 · 6–9 PM",
+      summary:
+        "Everyone brought a dish. A shared Thanksgiving dinner turned into an evening of games and friendly competition.",
+      paragraphs: [
+        "For international students spending Thanksgiving far from home, Friendsgiving was a chance to sit down with friends outside the classroom. VISA UCR members brought food for a potluck and shared a meal together.",
+        "After gathering around the table, members joined in games and competed for prizes. The evening gave students time to get to know one another and say what they were grateful for.",
+      ],
+      highlights: [
+        "Community potluck",
+        "Games and prizes",
+        "Time with fellow members",
+        "New friendships",
+        "Thanksgiving traditions",
+      ],
+      alt: "Students talking in a circle beside the Friendsgiving potluck table",
+      detailAlt: "Friends serving themselves from shared dishes at the potluck",
+    },
+    vi: {
+      title: "VISA Friendsgiving 2026",
+      meta: "25 tháng 11 năm 2026 · 18:00–21:00",
+      summary:
+        "Mỗi người mang một món ăn. Từ bữa tối mừng Lễ Tạ ơn, cả hội cùng bước vào những màn tranh tài vui nhộn.",
+      paragraphs: [
+        "Với những bạn du học sinh đón Lễ Tạ ơn xa nhà, Friendsgiving là dịp để ngồi lại cùng bạn bè ngoài giờ học. Các thành viên VISA UCR mang món ăn đến góp vào bàn tiệc và cùng nhau dùng bữa.",
+        "Mọi người còn tham gia các trò chơi và thi đua giành phần thưởng. Giữa những tiếng cười, các bạn có thêm thời gian làm quen và chia sẻ những điều mình thấy biết ơn.",
+      ],
+      highlights: [
+        "Tiệc góp món",
+        "Trò chơi và phần thưởng",
+        "Giao lưu giữa các thành viên",
+        "Kết bạn mới",
+        "Cùng đón Lễ Tạ ơn",
+      ],
+      alt: "Các bạn ngồi thành vòng tròn trò chuyện bên bàn tiệc Friendsgiving",
+      detailAlt:
+        "Các bạn cùng lấy thức ăn từ những món mọi người mang đến góp vui",
+    },
+  },
+  {
+    art: "lanterns",
+    detailArt: "speakers",
+    en: {
+      title: "Tết Về Nhà 6",
+      meta: "Lunar New Year · Irvine",
+      summary:
+        "In Irvine, Vietnamese students and families living far from home came together over familiar flavors and stories of Tết.",
+      paragraphs: [
+        "Tết Về Nhà 6 brought the Vietnamese community together in Irvine for Lunar New Year. International students and others living away from Vietnam joined people from near and far to share stories and enjoy traditional holiday food.",
+        "For students spending Tết away from family, celebrating together was a way to keep familiar customs alive and build a sense of home in California.",
+      ],
+      highlights: [
+        "Vietnamese traditions",
+        "Lunar New Year festivities",
+        "Community reunions",
+        "Passing on cultural customs",
+        "International student participation",
+      ],
+      alt: "Two guests talking among red lanterns and flowering branches at a Tết gathering",
+      detailAlt: "Three presenters on a stage decorated for Tết",
+      caption: "From the VISA Tết photo archive",
+    },
+    vi: {
+      title: "Tết Về Nhà 6",
+      meta: "Tết Nguyên đán · Irvine",
+      summary:
+        "Tại Irvine, những người con xa quê cùng đón Tết bên những món ăn quen thuộc và những câu chuyện về nhà.",
+      paragraphs: [
+        "Tết Về Nhà 6 là dịp để cộng đồng người Việt sum họp tại Irvine. Du học sinh và những người đang sống xa quê từ nhiều nơi tìm về, cùng nhau kể chuyện và thưởng thức hương vị ngày Tết.",
+        "Với những bạn không thể về ăn Tết cùng gia đình, được quây quần bên nhau cũng là một cách gìn giữ phong tục quê nhà và tìm thấy cảm giác thân thuộc ở California.",
+      ],
+      highlights: [
+        "Phong tục Việt Nam",
+        "Đón Tết Nguyên đán",
+        "Sum họp cộng đồng",
+        "Gìn giữ và trao truyền văn hóa",
+        "Kết nối du học sinh",
+      ],
+      alt: "Hai vị khách trò chuyện bên cành hoa và đèn lồng đỏ trong buổi đón Tết",
+      detailAlt: "Ba bạn phát biểu trên sân khấu trang trí đón Tết",
+      caption: "Ảnh lưu niệm ngày Tết của VISA",
+    },
+  },
+  {
+    art: "full-moon",
+    detailArt: "star-lanterns",
+    en: {
+      title: "Full Moon Festival Night",
+      meta: "Mid-Autumn Festival · Service",
+      summary:
+        "Volunteers shared mooncakes and lanterns with people in need, bringing a Vietnamese Mid-Autumn tradition into the community.",
+      paragraphs: [
+        "Đêm Hội Trăng Rằm carried the theme “Connecting Hearts, Sharing Love.” Members marked the Mid-Autumn Festival by giving traditional mooncakes and lanterns to people in need.",
+        "Each gift paired a familiar part of Vietnamese childhood with an act of care. For members, the festival offered a way to volunteer together and share the meaning of a holiday about reunion.",
+      ],
+      highlights: [
+        "Community volunteering",
+        "Mooncake and lantern distribution",
+        "Vietnamese cultural traditions",
+        "Social responsibility",
+        "Charitable outreach",
+      ],
+      alt: "Star lanterns and colorful paper lanterns beside rows of wrapped mooncakes",
+      detailAlt: "A volunteer arranging star lanterns on the festival backdrop",
+      caption: "Getting ready for Full Moon Festival Night",
+    },
+    vi: {
+      title: "Đêm Hội Trăng Rằm",
+      meta: "Trung Thu · Thiện nguyện",
+      summary:
+        "Các bạn tình nguyện viên trao bánh Trung Thu và lồng đèn, mang niềm vui Tết Đoàn viên đến những người cần được sẻ chia.",
+      paragraphs: [
+        "Với chủ đề “Trung Thu Kết Nối – Vẹn Vị Yêu Thương”, Đêm Hội Trăng Rằm là dịp để các thành viên cùng trao bánh Trung Thu và lồng đèn cho những hoàn cảnh còn khó khăn.",
+        "Mỗi phần quà gợi lại một nét thân quen của tuổi thơ Việt Nam. Qua hoạt động thiện nguyện, các bạn cùng gìn giữ ý nghĩa của Tết Đoàn viên và gửi gắm sự quan tâm đến cộng đồng.",
+      ],
+      highlights: [
+        "Tình nguyện vì cộng đồng",
+        "Trao bánh Trung Thu và lồng đèn",
+        "Gìn giữ văn hóa Việt",
+        "Trách nhiệm xã hội",
+        "Sẻ chia với người có hoàn cảnh khó khăn",
+      ],
+      alt: "Đèn ông sao và đèn giấy nhiều màu bên những hàng bánh Trung Thu đã gói sẵn",
+      detailAlt: "Một tình nguyện viên đang treo đèn ông sao lên phông sân khấu",
+      caption: "Chuẩn bị cho Đêm Hội Trăng Rằm",
+    },
+  },
+  {
+    art: "gathering",
+    date: "2026",
+    en: {
+      title: "Tết with the Consulate",
+      meta: "2026 · Year of the Horse",
+      summary:
+        "VISA UCR representatives joined Vietnamese community members from across California to welcome the Year of the Horse.",
+      paragraphs: [
+        "The Consulate General of Vietnam in San Francisco hosted a New Year gathering for Tết 2026. VISA UCR representatives heard remarks from Consul General Hoàng Anh Tuấn and met members of California’s Vietnamese community.",
+        "The gathering connected international students with people across generations and professional circles. VISA UCR thanks the Consulate General for bringing the community together.",
+      ],
+      highlights: [
+        "Consular and community engagement",
+        "Professional connections",
+        "Vietnamese international student representation",
+        "Cultural exchange",
+        "Connections across generations",
+      ],
+      alt: "Five guests in front of a red Mừng Xuân Quê Hương backdrop and flags",
+      caption: "Community archive · Mừng Xuân Quê Hương",
+    },
+    vi: {
+      title: "Tết cùng Lãnh sự quán",
+      meta: "2026 · Xuân Bính Ngọ",
+      summary:
+        "Đại diện VISA UCR cùng cộng đồng người Việt tại California gặp gỡ đầu năm và đón xuân Bính Ngọ.",
+      paragraphs: [
+        "Trong những ngày đầu xuân Bính Ngọ 2026, đại diện VISA UCR đã tham dự buổi gặp mặt do Tổng Lãnh sự quán Việt Nam tại San Francisco tổ chức. Các bạn lắng nghe chia sẻ của Tổng Lãnh sự Hoàng Anh Tuấn và giao lưu với cộng đồng người Việt tại California.",
+        "Buổi gặp gỡ giúp du học sinh kết nối với người Việt thuộc nhiều thế hệ và ngành nghề. VISA UCR chân thành cảm ơn Tổng Lãnh sự quán đã tổ chức buổi sum họp đầu năm.",
+      ],
+      highlights: [
+        "Giao lưu với Tổng Lãnh sự quán và cộng đồng",
+        "Kết nối nghề nghiệp",
+        "Đại diện du học sinh Việt Nam",
+        "Trao đổi văn hóa",
+        "Gắn kết các thế hệ",
+      ],
+      alt: "Năm vị khách đứng trước phông nền đỏ Mừng Xuân Quê Hương và những lá cờ",
+      caption: "Ảnh cộng đồng · Mừng Xuân Quê Hương",
+    },
+  },
+];

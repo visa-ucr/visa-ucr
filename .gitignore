@@ -1,0 +1,63 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/output/playwright/
+
+# Local review copies of uncleared photography
+/public/club-preview/
+/docs/reference/club-media/
+/docs/reference/local-review/
+
+# Club-provided bilingual source copy
+/VISA UCR*Website Content.pdf
+
+# Project handoffs, source material and local QA
+/docs/
+/AGENTS.md
+/output/
+/scripts/prepare-photos.mjs
+/scripts/review-landing.mjs
+/public/illustrations/*.webp
+/public/illustrations/full-moon.svg
+/.codex/
+/.agents/
+*.pdf

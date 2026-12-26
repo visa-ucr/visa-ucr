@@ -1,0 +1,648 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+
+:root {
+  --ink: #102e46;
+  --paper: #fffaec;
+  --rust: #a53e20;
+  --gutter: max(6vw, (100vw - 1480px) / 2);
+  --serif: "Fraunces Variable", Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d04a14;
+  outline-offset: 5px;
+}
+.skip {
+  position: fixed;
+  top: -200px;
+  left: 20px;
+  z-index: 10;
+  padding: 15px;
+  background: white;
+}
+.skip:focus {
+  top: 12px;
+}
+header,
+footer,
+nav,
+.controls,
+.languages,
+.brand,
+.short,
+.actions,
+.actions a,
+.edge,
+.edge > *,
+footer > a {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  padding: 0 var(--gutter);
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 15px;
+}
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: clamp(86px, 12vh, 120px);
+  z-index: 4;
+}
+.brand {
+  width: fit-content;
+  min-height: 44px;
+  gap: 8px;
+}
+header .brand img {
+  /* Drop the white paper while keeping the red and gold artwork. */
+  filter: url(#brand-ink);
+}
+/* Frame the bird and wordmark separately from the same square club logo. */
+.brand-bird,
+.brand-name {
+  position: relative;
+  overflow: hidden;
+}
+.brand-bird {
+  width: 56px;
+  aspect-ratio: 1048 / 822;
+}
+.brand-name {
+  width: 116px;
+  aspect-ratio: 982 / 164;
+}
+header .brand img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+.brand-bird img {
+  width: 119.66%;
+  left: -9.83%;
+  top: -11.55%;
+}
+.brand-name img {
+  width: 127.7%;
+  left: -13.45%;
+  top: -566%;
+}
+footer .brand img {
+  border-radius: 14px;
+}
+nav {
+  gap: clamp(18px, 3vw, 54px);
+}
+nav a,
+.tour {
+  position: relative;
+  padding-block: 12px;
+}
+nav a:after,
+.tour:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 2px;
+  background: #dc602f;
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+header nav a[aria-current]:after,
+nav a:hover:after,
+.tour:hover:after {
+  transform: scaleX(1);
+}
+.controls {
+  gap: 2.4vw;
+}
+.languages {
+  gap: 4px;
+  font-size: 14px;
+}
+.languages button {
+  min-width: 32px;
+  min-height: 44px;
+}
+.languages span,
+.languages button[aria-pressed="false"] {
+  opacity: 0.85;
+  font-weight: 400;
+}
+.languages button:hover {
+  text-decoration: underline;
+}
+.short,
+.primary {
+  line-height: 1.42;
+  border-radius: 50px;
+  gap: 13px;
+  white-space: nowrap;
+}
+.short {
+  padding: 12px 22px;
+  border: 1.5px solid;
+}
+.short:hover,
+.primary {
+  background: var(--ink);
+  color: white;
+}
+.toggle,
+.mobile-join {
+  display: none;
+}
+.journey {
+  --frame: max(100svh, 650px);
+  --scene-height: var(--frame);
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+}
+.scenery {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: var(--scene-height);
+  pointer-events: none;
+}
+.journey:not(:has(canvas)) .scenery {
+  position: relative;
+}
+.hero {
+  margin-top: calc(-1 * var(--scene-height));
+  position: relative;
+  height: var(--frame);
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.campus,
+.wash,
+.campus canvas,
+.scenery:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.campus {
+  z-index: -3;
+  background: #ffdfa4 url("/campus/desktop.webp") 71.8% center / cover;
+}
+.wash {
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      #fff6e5 0%,
+      #fff5e2ed 20%,
+      #fff0d9d9 38%,
+      #ffedcf00 56%
+    ),
+    linear-gradient(#fff9e375, transparent 24%);
+}
+.scenery:after {
+  content: "";
+  opacity: var(--cue, 1);
+  z-index: 0;
+  background: linear-gradient(0deg, #071e32ed, #071e32b3 9%, transparent 21%);
+  mask-image: linear-gradient(90deg, transparent 34%, black 74%);
+}
+.intro {
+  margin-left: calc(var(--gutter) + 2vw);
+  padding-top: 2.5vh;
+  width: fit-content;
+}
+.label,
+.edge a {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font-weight: 600;
+}
+.label {
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.label:before {
+  content: "";
+  background: #de6734;
+  width: 42px;
+  height: 2px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 520;
+  letter-spacing: -0.054em;
+}
+h1 {
+  font-size: min(7.9vw, 13vh, 150px);
+  line-height: 1.04;
+  margin: 0.23em 0 0.39em;
+}
+h1 span {
+  position: relative;
+  color: #ab3e21;
+  font-weight: 580;
+}
+h1 svg {
+  position: absolute;
+  top: 95%;
+  left: 0;
+  width: 104%;
+  fill: #f6ad34;
+}
+.description {
+  max-width: 23em;
+  font-size: clamp(17px, 1.5vw, 24px);
+  line-height: 1.56;
+  text-wrap: balance;
+}
+.actions {
+  gap: clamp(26px, 2.5vw, 48px);
+  margin-top: clamp(28px, 4vh, 48px);
+  font-size: 16px;
+  font-weight: 600;
+}
+.primary {
+  padding: 19px 29px;
+  gap: 22px;
+}
+.primary:hover {
+  background: #a53e20;
+}
+.tour {
+  gap: 9px;
+  border-bottom: 1px solid currentColor;
+}
+.tour:after {
+  bottom: -1px;
+}
+.short,
+.primary,
+.browse button {
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+.edge {
+  position: absolute;
+  bottom: 4.5vh;
+  left: var(--gutter);
+  right: var(--gutter);
+  justify-content: space-between;
+}
+.edge a {
+  gap: 12px;
+  font-size: 11px;
+  min-height: 44px;
+}
+.edge a svg {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+}
+.edge span {
+  gap: 7px;
+  font-size: 13px;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 3px #071e32;
+}
+footer a {
+  gap: 9px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --gutter: 4vw;
+  }
+  header,
+  footer {
+    font-size: 14px;
+  }
+  .brand-bird {
+    width: 45px;
+  }
+  .brand-name {
+    width: 98px;
+  }
+  .short {
+    padding: 10px 15px;
+    gap: 6px;
+  }
+  nav {
+    gap: 2vw;
+  }
+  .actions {
+    font-size: 14px;
+    gap: 22px;
+  }
+  .primary {
+    padding: 17px 21px;
+    gap: 12px;
+  }
+  .description {
+    width: 38vw;
+  }
+}
+@media (min-width: 901px) and (max-width: 970px) {
+  header .languages svg,
+  header .short svg {
+    display: none;
+  }
+}
+@media (min-width: 741px) and (max-width: 980px) and (aspect-ratio > 1/1) {
+  .actions {
+    font-size: 13px;
+    gap: 15px;
+  }
+  .primary {
+    padding: 15px;
+    gap: 6px;
+  }
+  .tour {
+    gap: 4px;
+  }
+  .description {
+    font-size: 16px;
+  }
+}
+@media (max-width: 900px) {
+  header nav,
+  .short,
+  footer nav {
+    display: none;
+  }
+  header nav[data-open="true"] {
+    position: absolute;
+    top: 88%;
+    right: var(--gutter);
+    display: grid;
+    background: var(--paper);
+    box-shadow: 0 14px 42px #15223124;
+    border-radius: 14px;
+    padding: 18px 32px;
+    gap: 4px;
+  }
+  .toggle {
+    width: 36px;
+    justify-content: center;
+  }
+  .toggle,
+  .mobile-join {
+    display: flex;
+    padding: 10px 0;
+  }
+  .controls {
+    gap: 17px;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) {
+  :root {
+    --gutter: 5vw;
+  }
+  header {
+    height: 74px;
+  }
+  .journey {
+    --frame: max(100svh, 730px);
+  }
+  .hero {
+    align-items: start;
+    justify-content: center;
+  }
+  .campus {
+    background-image: url("/campus/mobile.webp");
+    background-position: 56% bottom;
+  }
+  .intro {
+    margin: 0;
+    padding: max(92px, 11svh) 4vw 0;
+    text-align: center;
+  }
+  .intro .label {
+    justify-content: center;
+  }
+  .label {
+    font-size: 10px;
+    gap: 9px;
+  }
+  .label:before,
+  .intro .label:after {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: #de6734;
+  }
+  h1 {
+    font-size: clamp(46px, min(13.6vw, 7.4svh), 82px);
+    margin: 0.3em 0 0.45em;
+  }
+  .description {
+    font-size: clamp(15px, 2.8vw, 19px);
+    width: 90vw;
+    margin: auto;
+  }
+  .actions {
+    margin-top: 22px;
+    justify-content: center;
+    gap: 20px;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+  .primary {
+    padding: 15px 18px;
+    gap: 8px;
+  }
+  .tour {
+    min-height: 44px;
+    gap: 3px;
+  }
+  .wash {
+    background: linear-gradient(
+      #fff7e8 0%,
+      #fff3dc 32%,
+      #fff1dbcb 44%,
+      transparent 64%
+    );
+  }
+  .edge {
+    bottom: 20px;
+    color: white;
+  }
+  .scenery:after {
+    mask-image: none;
+    background: linear-gradient(transparent 82%, #071e32bf 93%, #071e32e0);
+  }
+  .edge a {
+    letter-spacing: 0.1em;
+    gap: 7px;
+  }
+  .edge a svg {
+    width: 29px;
+    height: 29px;
+    padding: 5px;
+  }
+  .edge a,
+  .edge span {
+    font-size: clamp(10px, 2.8vw, 13px);
+    text-shadow: 0 1px 3px #071e32;
+  }
+
+  .brand-bird {
+    width: 40px;
+  }
+  .brand-name {
+    width: 86px;
+  }
+  .languages {
+    font-size: 13px;
+    gap: 2px;
+  }
+}
+@media (max-height: 750px) and (max-width: 479px) {
+  .intro {
+    padding-top: 78px;
+  }
+  .actions {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .languages svg {
+    display: none;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .primary {
+    padding-inline: 12px;
+  }
+  .controls {
+    gap: 8px;
+  }
+  .languages button {
+    min-width: 29px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .campus {
+    background-size: 100% 100%;
+  }
+}
+@media (min-width: 741px) and (min-aspect-ratio: 1.001/1) {
+  main:lang(vi) h1 {
+    font-size: min(
+      6.2vw,
+      11.6vh,
+      132px,
+      calc((48vw - var(--inset) - 7vh) / 5.65)
+    );
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .campus {
+    background-size: auto 100%;
+  }
+}
+@media (min-width: 480px) and (max-width: 740px) {
+  .journey {
+    --frame: max(100svh, 850px);
+  }
+}
+
+/* Only the scenery sticks. Both text sections follow native document scroll. */
+.journey:has(canvas) {
+  --scene-height: max(100dvh, var(--frame));
+}
+@media (min-width: 741px) and (aspect-ratio > 1/1) {
+  .journey:has(canvas) .hero {
+    overflow: visible;
+  }
+  .journey:has(canvas) .wash {
+    height: 127%;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+}
+
+.journey:has(canvas) .edge {
+  opacity: var(--cue, 1);
+}
+
+/* Keep native links and swipeable rails useful even without hydration. */
+@media (scripting: none) {
+  header {
+    position: absolute;
+  }
+  .languages,
+  .toggle,
+  .collection .browse {
+    display: none;
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+}
+
+/* Keep navigation and reading cues legible across changing scenery. */
+header[data-compact="false"] {
+  background: linear-gradient(#fff7e9b8, #fff7e950 64%, transparent);
+}
+header .short {
+  transition: none;
+}
+main:lang(vi) h1 {
+  line-height: 1.13;
+  letter-spacing: -0.043em;
+}

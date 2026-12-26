@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238" fill="none">
+  <defs>
+    <g id="bloom">
+      <path fill="#efab36" d="M0-11C-19-32 15-41 12-13C31-31 42 0 14 2C40 16 12 38 4 13C-3 41-33 20-12 5C-40 7-27-26 0-11Z"/>
+      <circle r="8" fill="#ce5829"/>
+      <path stroke="#ffe3a3" stroke-width="2.5" stroke-linecap="round" d="M0-3v-8M3-2l7-4M3 2l6 5M0 4l-2 7M-4 1l-7 1M-3-2l-5-5"/>
+    </g>
+  </defs>
+  <path stroke="#a7532f" stroke-width="3" d="M372 12Q287 86 195 87L109 71 47 101M256 78Q201 104 161 154L104 166M314 52L240 31 213 0M223 90L188 56 118 36"/>
+  <path stroke="#a7532f" stroke-width="2" d="M157 154L136 198M142 79L98 48M310 51L299 111 246 166"/>
+  <path fill="#9b7530" d="M292 59Q242 26 211 51Q254 70 292 59M158 154Q179 121 134 117Q142 139 158 154M95 77Q50 67 21 90Q49 100 95 77M297 111Q264 105 254 121Q277 126 297 111"/>
+  <use href="#bloom" transform="translate(229 34) scale(.8)"/>
+  <use href="#bloom" transform="translate(130 77) rotate(-30) scale(.7)"/>
+  <use href="#bloom" transform="translate(180 129) rotate(24) scale(.87)"/>
+  <use href="#bloom" transform="translate(286 72) rotate(60) scale(1.2)"/>
+  <use href="#bloom" transform="translate(250 163) scale(.6)"/>
+  <use href="#bloom" transform="translate(141 187) scale(.4)"/>
+  <path fill="#e59329" d="M45 104Q23 116 28 96Q43 89 45 104M117 38Q87 45 95 27Q101 18 117 38M102 169Q74 184 76 162Q88 149 102 169"/>
+</svg>
