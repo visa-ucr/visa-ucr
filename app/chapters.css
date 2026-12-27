@@ -471,12 +471,13 @@ h2 em {
   background: var(--rust);
 }
 .rail {
+  --rail-gap: clamp(20px, 2.4vw, 40px);
   display: flex;
   position: relative;
   list-style: none;
   padding: 10px var(--inset) 20px;
   margin: 0;
-  gap: clamp(20px, 2.4vw, 40px);
+  gap: var(--rail-gap);
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--inset);
   overflow-x: auto;
@@ -537,6 +538,35 @@ h2 em {
   align-items: flex-start;
   flex-basis: 38%;
   scroll-margin-block: 16px;
+}
+.event-timeline > li::before,
+.event-timeline > li::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.event-timeline > li::before {
+  inset-block-start: 5px;
+  inset-inline-start: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rust);
+}
+.event-timeline > li:not(:last-child)::after {
+  inset-block-start: 9px;
+  inset-inline-start: 15px;
+  inset-inline-end: calc(5px - var(--rail-gap));
+  border-block-start: 1px solid var(--rule);
+}
+.event-timeline > li > .category {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 22px 0 8px;
+}
+.event-timeline > li > h3 {
+  margin-top: 14px;
 }
 #events .arch,
 .event-reader .arch {
@@ -836,7 +866,7 @@ details .highlights {
   #events .arriving > li:nth-child(4) {
     animation-delay: 270ms;
   }
-  #events .arriving > li:nth-child(5) {
+  #events .arriving > li:nth-child(n + 5) {
     animation-delay: 360ms;
   }
   #events .rail > li > .arch img {

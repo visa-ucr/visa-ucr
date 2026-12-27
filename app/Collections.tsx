@@ -108,7 +108,7 @@ function Collection({
         </div>
       </div>
       <ul
-        className="rail"
+        className={id === "events" ? "rail event-timeline" : "rail"}
         tabIndex={0}
         ref={rail}
         id={id + "-list"}
@@ -242,8 +242,8 @@ export function Collections({ language }: { language: Language }) {
                 }
               }}
             >
-              <EventImage item={item} language={language} />
               <EventMeta item={item} language={language} />
+              <EventImage item={item} language={language} />
               <h3>{story.title}</h3>
               <p className="event-summary">{story.summary}</p>
               {enhanced ? (
