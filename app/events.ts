@@ -247,6 +247,44 @@ export const events: ClubEvent[] = [
   {
     art: "full-moon",
     detailArt: "star-lanterns",
+    photos: [
+      {
+        src: "/event-full-moon-2026-group.jpg",
+        width: 1200,
+        height: 798,
+        alt: {
+          en: "A group portrait at the Mid-Autumn celebration, framed by red and yellow lion heads",
+          vi: "Ảnh chụp chung tại buổi đón Trung Thu, hai bên là đầu lân đỏ và vàng",
+        },
+      },
+      {
+        src: "/event-full-moon-2026-gift-table.jpg",
+        width: 900,
+        height: 1200,
+        alt: {
+          en: "A person arranges wrapped gifts at a table beside the festival stage",
+          vi: "Một bạn sắp xếp những phần quà đã gói trên bàn cạnh sân khấu",
+        },
+      },
+      {
+        src: "/event-full-moon-2026-stage.jpg",
+        width: 1200,
+        height: 900,
+        alt: {
+          en: "Participants hold certificates on the Mid-Autumn Festival stage",
+          vi: "Các bạn cầm giấy chứng nhận trên sân khấu Đêm Hội Trăng Rằm",
+        },
+      },
+      {
+        src: "/event-full-moon-2026-courtyard.jpg",
+        width: 1200,
+        height: 900,
+        alt: {
+          en: "Festival guests gather in a courtyard beneath a blue-and-white canopy",
+          vi: "Khách tham dự tập trung trong sân dưới mái che sọc xanh trắng",
+        },
+      },
+    ],
     en: {
       title: "Full Moon Festival Night",
       meta: "Mid-Autumn Festival · Service",
