@@ -117,11 +117,11 @@ try {
   });
   await page.goto(url + "/#events");
   const details = page.locator("#events details");
-  assert.equal(await details.count(), 5);
+  assert.equal(await details.count(), 10);
   for (const [index, item] of (await details.all()).entries()) {
     await item.locator("summary").click();
-    assert.equal(await item.locator(".highlights li:visible").count(), index === 0 ? 3 : 5);
-    assert.equal(await item.locator(".event-gallery img:visible").count(), [3, 3, 4, 4, 0][index]);
+    assert.equal(await item.locator(".highlights li:visible").count(), index < 5 || index === 8 ? 3 : 5);
+    assert.equal(await item.locator(".event-gallery img:visible").count(), [1, 0, 1, 1, 2, 4, 0, 4, 3, 3][index]);
     await item.locator("summary").click();
   }
   await page.locator("#events summary").first().click();

@@ -129,7 +129,7 @@ try {
       .evaluateAll((cards) =>
         cards.map((el) => getComputedStyle(el).animationDelay),
       );
-    assert.deepEqual(delays, ["0s", "0.09s", "0.18s", "0.27s", "0.36s"]);
+    assert.deepEqual(delays, ["0s", "0.09s", "0.18s", "0.27s", ...Array(6).fill("0.36s")]);
     await shot("recaps-start");
     await page.waitForTimeout(145);
     await shot("recaps-middle");

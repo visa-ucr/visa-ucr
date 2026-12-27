@@ -381,14 +381,14 @@ try {
           );
         }
         if (id === "events") {
-          assert.equal(await rail.locator("img").count(), 5);
-          assert.equal(await rail.locator(".read-story").count(), 5);
+          assert.equal(await rail.locator("img").count(), 10);
+          assert.equal(await rail.locator(".read-story").count(), 10);
           assert.equal(await section.locator(".upcoming time").count(), 0);
           assert.deepEqual(
             await rail
               .locator("time")
               .evaluateAll((nodes) => nodes.map((n) => n.dateTime)),
-            ["2026", "2026-11-25", "2026"],
+            ["2024", "2025", "2026", "2026", "2026", "2026-11-25"],
           );
           assert.equal(await rail.locator('img[src$="full-moon-480.webp"]').count(), 1);
           assert.ok(!(await section.innerText()).includes("2027"));
@@ -407,7 +407,7 @@ try {
         await shot(id + "-" + lang);
         assert.equal(
           await rail.locator("li").count(),
-          id === "stories" ? 6 : 5,
+          id === "stories" ? 6 : 10,
         );
         assert.ok(
           await start.isDisabled(),
@@ -420,18 +420,28 @@ try {
           const names =
             lang === "vi"
               ? [
+                  "UCR thăm các trường tại Việt Nam",
+                  "Triển lãm giáo dục AAE",
+                  "Chúc mừng tân sinh viên UCR 2024",
+                  "Chúc mừng tân sinh viên UCR 2025",
+                  "Chúc mừng tân sinh viên UCR 2026",
+                  "Tết Về Nhà 6",
+                  "Tết cùng Lãnh sự quán",
+                  "Đêm Hội Trăng Rằm",
                   "Gian hàng VISA UCR 2026",
                   "VISA Friendsgiving 2026",
-                  "Tết Về Nhà 6",
-                  "Đêm Hội Trăng Rằm",
-                  "Tết cùng Lãnh sự quán",
                 ]
               : [
+                  "UCR School Visits in Vietnam",
+                  "AAE Education Fair",
+                  "UCR Admitted Student Celebration 2024",
+                  "UCR Admitted Student Celebration 2025",
+                  "UCR Admitted Student Celebration 2026",
+                  "Tết Về Nhà 6",
+                  "Tết with the Consulate",
+                  "Full Moon Festival Night",
                   "Tabling 2026",
                   "VISA Friendsgiving 2026",
-                  "Tết Về Nhà 6",
-                  "Full Moon Festival Night",
-                  "Tết with the Consulate",
                 ];
           for (const [i, name] of names.entries()) {
             await page.waitForFunction(
@@ -439,12 +449,12 @@ try {
                 document.querySelector("dialog h2")?.textContent === title,
               name,
             );
-            assert.equal(await reader.locator(".highlights li").count(), i === 0 ? 3 : 5);
+            assert.equal(await reader.locator(".highlights li").count(), i < 5 || i === 8 ? 3 : 5);
             const photos = reader.locator(".event-gallery img");
-            assert.equal(await photos.count(), [3, 3, 4, 4, 0][i]);
+            assert.equal(await photos.count(), [1, 0, 1, 1, 2, 4, 0, 4, 3, 3][i]);
             assert.equal(await reader.locator(".event-copy p").count(), 2);
             await reader.locator("figure img").evaluate((img) => img.decode());
-            if (i === 3)
+            if (i === 7)
               assert.equal(await reader.locator('img[src$="star-lanterns-480.webp"]').count(), 1);
             assert.ok(
               await reader.evaluate(
@@ -614,7 +624,7 @@ try {
           return top >= -1 && top < innerHeight / 2;
         }, id);
         if (id === "events") {
-          assert.equal(await page.locator("#events time").count(), 3);
+          assert.equal(await page.locator("#events time").count(), 6);
         } else {
           await page
             .locator("#" + id + " img")
