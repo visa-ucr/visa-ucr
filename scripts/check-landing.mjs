@@ -441,7 +441,7 @@ try {
             );
             assert.equal(await reader.locator(".highlights li").count(), i === 0 ? 3 : 5);
             const photos = reader.locator(".event-gallery img");
-            assert.equal(await photos.count(), [3, 3, 4, 0, 0][i]);
+            assert.equal(await photos.count(), [3, 3, 4, 4, 0][i]);
             assert.equal(await reader.locator(".event-copy p").count(), 2);
             await reader.locator("figure img").evaluate((img) => img.decode());
             if (i === 3)

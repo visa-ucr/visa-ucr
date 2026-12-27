@@ -121,7 +121,7 @@ try {
   for (const [index, item] of (await details.all()).entries()) {
     await item.locator("summary").click();
     assert.equal(await item.locator(".highlights li:visible").count(), index === 0 ? 3 : 5);
-    assert.equal(await item.locator(".event-gallery img:visible").count(), [3, 3, 4, 0, 0][index]);
+    assert.equal(await item.locator(".event-gallery img:visible").count(), [3, 3, 4, 4, 0][index]);
     await item.locator("summary").click();
   }
   await page.locator("#events summary").first().click();
