@@ -178,7 +178,7 @@ export default function Home() {
           onClick={() => setMenu(false)}
         >
           {links}
-          <a className="mobile-join" href={membershipForm}>
+          <a className="mobile-join" href={membershipForm} target="_blank" rel="noopener noreferrer">
             {t.join}
           </a>
         </nav>
@@ -215,7 +215,7 @@ export default function Home() {
               VI
             </button>
           </div>
-          <a className="short" href={membershipForm}>
+          <a className="short" href={membershipForm} target="_blank" rel="noopener noreferrer">
             {t.shortJoin}
             <Arrow turn={-45} />
           </a>
@@ -286,7 +286,7 @@ export default function Home() {
               </h1>
               <p className="description">{t.name}</p>
               <div className="actions">
-                <a className="primary" href={membershipForm}>
+                <a className="primary" href={membershipForm} target="_blank" rel="noopener noreferrer">
                   {t.join}
                   <Arrow />
                 </a>
@@ -422,7 +422,7 @@ export default function Home() {
             </h2>
             <p className="prose">{t.invite}</p>
             <p className="status">{t.status}</p>
-            <a className="primary" href={membershipForm}>
+            <a className="primary" href={membershipForm} target="_blank" rel="noopener noreferrer">
               {t.apply} <Arrow turn={-45} />
             </a>
             <div className="chapter-links">
