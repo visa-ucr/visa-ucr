@@ -35,7 +35,7 @@ function Arrow({ turn = 0 }) {
 
 function Brand({ full = false }: { full?: boolean }) {
   return (
-    <a className="brand" href="#home" aria-label="VISA UCR">
+    <a className="brand" href="#home" target="_blank" rel="noopener noreferrer" aria-label="VISA UCR">
       {full ? (
         <Image src="/visa-ucr.png" alt="Vietnamese International Student Association" width={144} height={144} />
       ) : (
@@ -145,6 +145,8 @@ export default function Home() {
     <a
       key={id}
       href={"#" + id}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-current={current === id ? "location" : undefined}
     >
       {t.nav[index]}
@@ -153,7 +155,7 @@ export default function Home() {
 
   return (
     <>
-      <a className="skip" href="#about">
+      <a className="skip" href="#about" target="_blank" rel="noopener noreferrer">
         {t.skip}
       </a>
       <header
@@ -293,6 +295,8 @@ export default function Home() {
                 <a
                   className="tour"
                   href="https://virtualtour.ucr.edu/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={t.tour + " — " + t.tourLabel}
                 >
                   {t.tour}
@@ -301,7 +305,7 @@ export default function Home() {
               </div>
             </div>
             <div className="edge">
-              <a className="learn" href="#about">
+              <a className="learn" href="#about" target="_blank" rel="noopener noreferrer">
                 <Arrow turn={90} />
                 {t.learn}
               </a>
@@ -348,7 +352,7 @@ export default function Home() {
             </figure>
             <div className="mission-body">
               <p className="prose">{t.story}</p>
-              <a className="text-link" href="#programs">
+              <a className="text-link" href="#programs" target="_blank" rel="noopener noreferrer">
                 {t.nav[2]} <Arrow turn={90} />
               </a>
             </div>
@@ -390,12 +394,12 @@ export default function Home() {
                   </h3>
                   <p className="prose">{body}</p>
                   <div className="chapter-links">
-                    <a className="text-link" href={url}>
+                    <a className="text-link" href={url} target="_blank" rel="noopener noreferrer">
                       {label}
                       <Arrow turn={url.startsWith("#") ? 90 : -45} />
                     </a>
                     {link && (
-                      <a className="text-link" href={link}>
+                      <a className="text-link" href={link} target="_blank" rel="noopener noreferrer">
                         {resource}
                         <Arrow turn={-45} />
                       </a>
@@ -426,12 +430,14 @@ export default function Home() {
               {t.apply} <Arrow turn={-45} />
             </a>
             <div className="chapter-links">
-              <a className="text-link" href="#events">
+              <a className="text-link" href="#events" target="_blank" rel="noopener noreferrer">
                 {t.nav[4]} <Arrow turn={-90} />
               </a>
               <a
                 className="text-link"
                 href="https://virtualtour.ucr.edu/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={t.tour + " — " + t.tourLabel}
               >
                 {t.tour} <Arrow turn={-45} />
@@ -450,12 +456,12 @@ export default function Home() {
             <br />
             Riverside, CA 92521
           </address>
-          <a href="https://campusmap.ucr.edu/">
+          <a href="https://campusmap.ucr.edu/" target="_blank" rel="noopener noreferrer">
             {t.campusMap} <Arrow turn={-45} />
           </a>
         </div>
         <nav aria-label={t.footer}>{links}</nav>
-        <a href="#home">
+        <a href="#home" target="_blank" rel="noopener noreferrer">
           {t.back}
           <Arrow turn={-90} />
         </a>
