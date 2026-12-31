@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "First Steps at UCR | VISA UCR",
   description:
     "Meet the Vietnamese International Student Association at UC Riverside. Explore student support, cultural events, and membership.",
+  alternates: {
+    canonical: "https://visaucr.com/",
+    languages: {
+      en: "https://visaucr.com/",
+      vi: "https://visaucr.com/?lang=vi",
+    },
+  },
 };
 
 export default function RootLayout({

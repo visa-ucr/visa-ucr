@@ -60,6 +60,8 @@ function Brand({ full = false }: { full?: boolean }) {
 // The pre-rendered page is English. Restore the reader’s choice after hydration.
 function readLanguage(): Language {
   try {
+    if (new URLSearchParams(window.location.search).get("lang") === "vi") return "vi";
+    if (new URLSearchParams(window.location.search).get("lang") === "en") return "en";
     return sessionStorage.getItem("visa-language") === "vi" ? "vi" : "en";
   } catch {
     return "en";
@@ -111,7 +113,9 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = t.eyebrow + " | VISA UCR";
+    document.title = t.pageTitle;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) description.content = t.pageDescription;
   }, [language, t]);
 
   // Keep the current section in place when translated paragraphs change height.
@@ -128,6 +132,10 @@ export default function Home() {
       readingPosition.current = { node, top: node.getBoundingClientRect().top };
     }
     setLanguage(next);
+    const url = new URL(window.location.href);
+    if (next === "vi") url.searchParams.set("lang", "vi");
+    else url.searchParams.delete("lang");
+    history.replaceState(null, "", url);
     try {
       sessionStorage.setItem("visa-language", next);
     } catch {
@@ -394,7 +402,12 @@ export default function Home() {
                   </h3>
                   <p className="prose">{body}</p>
                   <div className="chapter-links">
-                    <a className="text-link" href={url} target="_blank" rel="noopener noreferrer">
+                    <a
+                      className="text-link"
+                      href={url}
+                      target={url === "#events" ? undefined : "_blank"}
+                      rel={url === "#events" ? undefined : "noopener noreferrer"}
+                    >
                       {label}
                       <Arrow turn={url.startsWith("#") ? 90 : -45} />
                     </a>
@@ -458,6 +471,9 @@ export default function Home() {
           </address>
           <a href="https://campusmap.ucr.edu/" target="_blank" rel="noopener noreferrer">
             {t.campusMap} <Arrow turn={-45} />
+          </a>
+          <a href="https://www.instagram.com/visa__ucr/" target="_blank" rel="noopener noreferrer">
+            {t.instagram} <Arrow turn={-45} />
           </a>
         </div>
         <nav aria-label={t.footer}>{links}</nav>

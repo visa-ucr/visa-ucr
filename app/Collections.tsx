@@ -26,12 +26,14 @@ function Collection({
   id,
   heading,
   after,
+  before,
   children,
 }: {
   language: Language;
   id: "stories" | "events";
   heading: ReactNode;
   after?: ReactNode;
+  before?: ReactNode;
   children: ReactNode;
 }) {
   const t = copy[language];
@@ -107,6 +109,7 @@ function Collection({
           ))}
         </div>
       </div>
+      {before}
       <ul
         className={id === "events" ? "rail event-timeline" : "rail"}
         tabIndex={0}
@@ -136,12 +139,26 @@ function Collection({
 export function Collections({ language }: { language: Language }) {
   const t = copy[language];
   const reader = useRef<HTMLDialogElement>(null);
+  const photoReader = useRef<HTMLDialogElement>(null);
+  const lastPhotoTrigger = useRef<HTMLElement | null>(null);
   const [selected, select] = useState<number | null>(null);
+  const [photoSelection, setPhotoSelection] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const enhanced = useSyncExternalStore(subscribe, canOpenDialog, staticPage);
   const current = selected === null ? null : events[selected];
+  const galleryPhotos = current?.cover
+    ? [current.cover, ...(current.photos ?? [])]
+    : current?.photos ?? [];
 
-  function read(index: number) {
-    select((index + events.length) % events.length);
+  function read(index: number, updateUrl = true) {
+    const normalized = (index + events.length) % events.length;
+    select(normalized);
+    if (updateUrl) history.pushState(null, "", `#story-${events[normalized].slug}`);
+  }
+
+  function openPhoto(index: number, trigger: HTMLElement) {
+    lastPhotoTrigger.current = trigger;
+    setPhotoSelection(index);
   }
 
   useLayoutEffect(() => {
@@ -150,6 +167,34 @@ export function Collections({ language }: { language: Language }) {
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }, [selected]);
+
+  useLayoutEffect(() => {
+    if (photoSelection !== null && !photoReader.current?.open)
+      photoReader.current?.showModal();
+  }, [photoSelection]);
+
+  useEffect(() => {
+    const syncHash = () => {
+      const slug = window.location.hash.match(/^#story-(.+)$/)?.[1];
+      if (slug) {
+        const index = events.findIndex((item) => item.slug === slug);
+        if (index >= 0) read(index, false);
+      } else if (reader.current?.open) reader.current.close();
+    };
+    syncHash();
+    window.addEventListener("popstate", syncHash);
+    window.addEventListener("hashchange", syncHash);
+    return () => {
+      window.removeEventListener("popstate", syncHash);
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2200);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
 
   // A timed stagger lets the photos settle even if scrolling stops mid-entry.
   useEffect(() => {
@@ -207,11 +252,18 @@ export function Collections({ language }: { language: Language }) {
             <h2 id="events-title">{t.events}</h2>
           </>
         }
-        after={
+        before={
           <div className="upcoming">
             <h3>{t.upcoming}</h3>
             <p>{t.empty}</p>
+            <a href="#join">{t.joinNext}</a>
           </div>
+        }
+        after={
+          <details className="all-events">
+            <summary>{t.allPast}</summary>
+            <ol>{events.map((item, index) => <li key={item.slug}><button onClick={() => read(index)}>{item[language].title}</button><span>{item[language].meta}</span></li>)}</ol>
+          </details>
         }
       >
         {events.map((item, index) => {
@@ -260,7 +312,7 @@ export function Collections({ language }: { language: Language }) {
                 <details>
                   <summary className="read-story">{t.read}</summary>
                   <EventText item={item} language={language} />
-                  <EventGallery item={item} language={language} />
+                  <EventGallery item={item} language={language} onPhoto={openPhoto} />
                   <Highlights item={item} language={language} />
                 </details>
               )}
@@ -272,7 +324,11 @@ export function Collections({ language }: { language: Language }) {
         ref={reader}
         className="event-reader"
         aria-labelledby="reader-title"
-        onClose={() => select(null)}
+        onClose={() => {
+          select(null);
+          if (window.location.hash.startsWith("#story-"))
+            history.replaceState(null, "", `${window.location.pathname}${window.location.search}#events`);
+        }}
         onKeyDown={(e) => {
           if (selected === null) return;
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -313,6 +369,10 @@ export function Collections({ language }: { language: Language }) {
           <span className="reader-count" aria-live="polite">
             {(selected ?? 0) + 1} / {events.length}
           </span>
+          <button className="copy-story" onClick={async () => {
+            try { await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?lang=${language}#story-${current!.slug}`); setCopied(true); }
+            catch { setCopied(false); }
+          }}>{copied ? t.copied : t.copyStory}</button>
           {[-1, 1].map((dir) => (
             <button
               key={dir}
@@ -348,10 +408,29 @@ export function Collections({ language }: { language: Language }) {
               </h2>
               <EventText item={current} language={language} />
             </div>
-            <EventGallery item={current} language={language} />
+            <EventGallery item={current} language={language} onPhoto={openPhoto} />
             <Highlights item={current} language={language} />
           </article>
         )}
+      </dialog>
+      <dialog ref={photoReader} className="photo-reader" aria-label={t.eventPhotos}
+        onClose={() => { setPhotoSelection(null); requestAnimationFrame(() => lastPhotoTrigger.current?.focus()); }}
+        onKeyDown={(event) => {
+          if (photoSelection === null || !galleryPhotos.length) return;
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            setPhotoSelection((photoSelection + (event.key === "ArrowRight" ? 1 : galleryPhotos.length - 1)) % galleryPhotos.length);
+          }
+        }}>
+        {photoSelection !== null && galleryPhotos[photoSelection] && current && <>
+          <div className="photo-tools"><span>{photoSelection + 1} / {galleryPhotos.length}</span><button aria-label={t.close} onClick={() => photoReader.current?.close()}>×</button></div>
+          <button className="photo-step photo-prev" aria-label={t.previousPhoto} onClick={() => setPhotoSelection((photoSelection + galleryPhotos.length - 1) % galleryPhotos.length)}>‹</button>
+          <figure>
+            <Image src={galleryPhotos[photoSelection].src} width={galleryPhotos[photoSelection].width} height={galleryPhotos[photoSelection].height} className="full-photo" alt={galleryPhotos[photoSelection].alt[language]} unoptimized />
+            <figcaption>{galleryPhotos[photoSelection].caption?.[language] ?? galleryPhotos[photoSelection].alt[language]}</figcaption>
+          </figure>
+          <button className="photo-step photo-next" aria-label={t.nextPhoto} onClick={() => setPhotoSelection((photoSelection + 1) % galleryPhotos.length)}>›</button>
+        </>}
       </dialog>
     </>
   );
@@ -377,9 +456,12 @@ function EventImage({
     <div className="arch">
       {item.cover ? (
         <Image
-          {...item.cover}
+          src={item.cover.src}
+          width={item.cover.width}
+          height={item.cover.height}
           className="event-cover"
-          alt={story.alt}
+          style={{ objectPosition: item.cover.objectPosition ?? "center 72%" }}
+          alt={item.cover.alt[language]}
           unoptimized
         />
       ) : (
@@ -413,18 +495,22 @@ function EventText({ item, language }: EntryProps) {
   );
 }
 
-function EventGallery({ item, language }: EntryProps) {
-  if (!item.photos?.length) return null;
+function EventGallery({ item, language, onPhoto }: EntryProps & {
+  onPhoto: (index: number, trigger: HTMLElement) => void;
+}) {
+  const photos = item.cover ? [item.cover, ...(item.photos ?? [])] : item.photos ?? [];
+  if (!photos.length) return null;
 
   return (
     <section className="event-gallery">
       <h3>{copy[language].eventPhotos}</h3>
       <ul className="event-gallery-grid">
-        {item.photos.map(({ src, width, height, alt }) => (
+        {photos.map(({ src, width, height, alt, caption }, index) => (
           <li key={src}>
-            <a href={src} target="_blank" rel="noopener">
+            <button type="button" onClick={(event) => onPhoto(index, event.currentTarget)} aria-label={`${alt[language]} (${index + 1} / ${photos.length})`}>
               <Image unoptimized src={src} width={width} height={height} alt={alt[language]} />
-            </a>
+              <span>{caption?.[language] ?? alt[language]}</span>
+            </button>
           </li>
         ))}
       </ul>
