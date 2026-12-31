@@ -880,7 +880,6 @@ details .event-gallery {
 }
 .photo-prev { left: 14px; }
 .photo-next { right: 14px; }
-}
 .highlights {
   grid-column: 1/-1;
   line-height: 1.55;
