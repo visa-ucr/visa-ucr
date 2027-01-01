@@ -136,24 +136,41 @@ function Collection({
   );
 }
 
+function landscapePhotos(item: ClubEvent) {
+  const photos = item.cover ? [item.cover, ...(item.photos ?? [])] : item.photos ?? [];
+  return photos.filter(({ width, height }) => width > height);
+}
+
 export function Collections({ language }: { language: Language }) {
   const t = copy[language];
   const reader = useRef<HTMLDialogElement>(null);
   const photoReader = useRef<HTMLDialogElement>(null);
   const lastPhotoTrigger = useRef<HTMLElement | null>(null);
+  const lastStoryTrigger = useRef<HTMLElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [selected, select] = useState<number | null>(null);
   const [photoSelection, setPhotoSelection] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const enhanced = useSyncExternalStore(subscribe, canOpenDialog, staticPage);
   const current = selected === null ? null : events[selected];
-  const galleryPhotos = current?.cover
-    ? [current.cover, ...(current.photos ?? [])]
-    : current?.photos ?? [];
+  const galleryPhotos = current ? landscapePhotos(current) : [];
+
+  function stepPhoto(direction: number) {
+    const count = galleryPhotos.length;
+    if (photoSelection !== null && count > 1)
+      setPhotoSelection((photoSelection + direction + count) % count);
+  }
 
   function read(index: number, updateUrl = true) {
     const normalized = (index + events.length) % events.length;
+    photoReader.current?.close();
+    setCopied(false);
     select(normalized);
-    if (updateUrl) history.pushState(null, "", `#story-${events[normalized].slug}`);
+    if (updateUrl) {
+      const hash = `#story-${events[normalized].slug}`;
+      if (reader.current?.open) history.replaceState(null, "", hash);
+      else history.pushState(null, "", hash);
+    }
   }
 
   function openPhoto(index: number, trigger: HTMLElement) {
@@ -176,10 +193,12 @@ export function Collections({ language }: { language: Language }) {
   useEffect(() => {
     const syncHash = () => {
       const slug = window.location.hash.match(/^#story-(.+)$/)?.[1];
-      if (slug) {
-        const index = events.findIndex((item) => item.slug === slug);
-        if (index >= 0) read(index, false);
-      } else if (reader.current?.open) reader.current.close();
+      const index = events.findIndex((item) => item.slug === slug);
+      if (index >= 0 && canOpenDialog()) read(index, false);
+      else {
+        photoReader.current?.close();
+        reader.current?.close();
+      }
     };
     syncHash();
     window.addEventListener("popstate", syncHash);
@@ -256,13 +275,29 @@ export function Collections({ language }: { language: Language }) {
           <div className="upcoming">
             <h3>{t.upcoming}</h3>
             <p>{t.empty}</p>
-            <a href="#join">{t.joinNext}</a>
+            <a
+              href="https://www.instagram.com/visa__ucr/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.joinNext}
+            </a>
           </div>
         }
         after={
           <details className="all-events">
             <summary>{t.allPast}</summary>
-            <ol>{events.map((item, index) => <li key={item.slug}><button onClick={() => read(index)}>{item[language].title}</button><span>{item[language].meta}</span></li>)}</ol>
+            <ol>
+              {events.map((item, index) => (
+                <li key={item.slug}>
+                  <button onClick={(event) => {
+                    lastStoryTrigger.current = event.currentTarget;
+                    read(index);
+                  }}>{item[language].title}</button>
+                  <span>{item[language].meta}</span>
+                </li>
+              ))}
+            </ol>
           </details>
         }
       >
@@ -303,7 +338,10 @@ export function Collections({ language }: { language: Language }) {
                   className="read-story"
                   aria-haspopup="dialog"
                   aria-label={t.read + " — " + story.title}
-                  onClick={() => read(index)}
+                  onClick={(event) => {
+                    lastStoryTrigger.current = event.currentTarget;
+                    read(index);
+                  }}
                 >
                   {t.read}
                   <span aria-hidden="true">↗</span>
@@ -325,9 +363,15 @@ export function Collections({ language }: { language: Language }) {
         className="event-reader"
         aria-labelledby="reader-title"
         onClose={() => {
+          photoReader.current?.close();
           select(null);
-          if (window.location.hash.startsWith("#story-"))
+          const trigger = lastStoryTrigger.current;
+          lastStoryTrigger.current = null;
+          if (window.location.hash.startsWith("#story-")) {
             history.replaceState(null, "", `${window.location.pathname}${window.location.search}#events`);
+            if (!trigger) document.getElementById("events")?.scrollIntoView();
+          }
+          trigger?.focus({ preventScroll: true });
         }}
         onKeyDown={(e) => {
           if (selected === null) return;
@@ -370,8 +414,15 @@ export function Collections({ language }: { language: Language }) {
             {(selected ?? 0) + 1} / {events.length}
           </span>
           <button className="copy-story" onClick={async () => {
-            try { await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?lang=${language}#story-${current!.slug}`); setCopied(true); }
-            catch { setCopied(false); }
+            if (!current) return;
+            const url = new URL(language === "vi" ? "/vi" : "/", window.location.origin);
+            url.hash = `story-${current.slug}`;
+            try {
+              await navigator.clipboard.writeText(url.toString());
+              setCopied(true);
+            } catch {
+              window.prompt(t.copyManually, url.toString());
+            }
           }}>{copied ? t.copied : t.copyStory}</button>
           {[-1, 1].map((dir) => (
             <button
@@ -414,22 +465,41 @@ export function Collections({ language }: { language: Language }) {
         )}
       </dialog>
       <dialog ref={photoReader} className="photo-reader" aria-label={t.eventPhotos}
-        onClose={() => { setPhotoSelection(null); requestAnimationFrame(() => lastPhotoTrigger.current?.focus()); }}
+        onClose={() => {
+          setPhotoSelection(null);
+          if (reader.current?.open) lastPhotoTrigger.current?.focus({ preventScroll: true });
+        }}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          if (!start) return;
+          const end = event.changedTouches[0];
+          const dx = end.clientX - start.x;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > 2 * Math.abs(end.clientY - start.y))
+            stepPhoto(dx < 0 ? 1 : -1);
+        }}
         onKeyDown={(event) => {
           if (photoSelection === null || !galleryPhotos.length) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
-            setPhotoSelection((photoSelection + (event.key === "ArrowRight" ? 1 : galleryPhotos.length - 1)) % galleryPhotos.length);
+            stepPhoto(event.key === "ArrowRight" ? 1 : -1);
           }
         }}>
         {photoSelection !== null && galleryPhotos[photoSelection] && current && <>
-          <div className="photo-tools"><span>{photoSelection + 1} / {galleryPhotos.length}</span><button aria-label={t.close} onClick={() => photoReader.current?.close()}>×</button></div>
-          <button className="photo-step photo-prev" aria-label={t.previousPhoto} onClick={() => setPhotoSelection((photoSelection + galleryPhotos.length - 1) % galleryPhotos.length)}>‹</button>
+          <div className="photo-tools">
+            <span aria-live="polite">{photoSelection + 1} / {galleryPhotos.length}</span>
+            <button aria-label={t.closePhoto} onClick={() => photoReader.current?.close()}>×</button>
+          </div>
+          {galleryPhotos.length > 1 && <button className="photo-step photo-prev" aria-label={t.previousPhoto} onClick={() => stepPhoto(-1)}>‹</button>}
           <figure>
             <Image src={galleryPhotos[photoSelection].src} width={galleryPhotos[photoSelection].width} height={galleryPhotos[photoSelection].height} className="full-photo" alt={galleryPhotos[photoSelection].alt[language]} unoptimized />
             <figcaption>{galleryPhotos[photoSelection].caption?.[language] ?? galleryPhotos[photoSelection].alt[language]}</figcaption>
           </figure>
-          <button className="photo-step photo-next" aria-label={t.nextPhoto} onClick={() => setPhotoSelection((photoSelection + 1) % galleryPhotos.length)}>›</button>
+          {galleryPhotos.length > 1 && <button className="photo-step photo-next" aria-label={t.nextPhoto} onClick={() => stepPhoto(1)}>›</button>}
         </>}
       </dialog>
     </>
@@ -454,13 +524,13 @@ function EventImage({
   const name = detail && item.detailArt ? item.detailArt : item.art;
   return (
     <div className="arch">
-      {item.cover ? (
+      {item.cover && item.cover.width > item.cover.height ? (
         <Image
           src={item.cover.src}
           width={item.cover.width}
           height={item.cover.height}
           className="event-cover"
-          style={{ objectPosition: item.cover.objectPosition ?? "center 72%" }}
+          style={{ objectPosition: item.cover.objectPosition ?? "center", objectFit: item.cover.width / item.cover.height > 1.6 ? "contain" : "cover" }}
           alt={item.cover.alt[language]}
           unoptimized
         />
@@ -498,18 +568,20 @@ function EventText({ item, language }: EntryProps) {
 function EventGallery({ item, language, onPhoto }: EntryProps & {
   onPhoto: (index: number, trigger: HTMLElement) => void;
 }) {
-  const photos = item.cover ? [item.cover, ...(item.photos ?? [])] : item.photos ?? [];
+  const photos = landscapePhotos(item);
   if (!photos.length) return null;
 
   return (
     <section className="event-gallery">
       <h3>{copy[language].eventPhotos}</h3>
       <ul className="event-gallery-grid">
-        {photos.map(({ src, width, height, alt, caption }, index) => (
+        {photos.map(({ src, width, height, alt, caption, objectPosition }, index) => (
           <li key={src}>
             <button type="button" onClick={(event) => onPhoto(index, event.currentTarget)} aria-label={`${alt[language]} (${index + 1} / ${photos.length})`}>
-              <Image unoptimized src={src} width={width} height={height} alt={alt[language]} />
-              <span>{caption?.[language] ?? alt[language]}</span>
+              <span className="event-photo-frame">
+                <Image unoptimized src={src} width={width} height={height} alt={alt[language]} style={{ objectPosition }} />
+              </span>
+              <span className="event-photo-caption">{caption?.[language] ?? alt[language]}</span>
             </button>
           </li>
         ))}

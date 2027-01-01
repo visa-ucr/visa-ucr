@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: "https://visaucr.com/",
     languages: {
       en: "https://visaucr.com/",
-      vi: "https://visaucr.com/?lang=vi",
+      vi: "https://visaucr.com/vi",
     },
   },
 };
