@@ -64,9 +64,9 @@ export const events: ClubEvent[] = [
       title: "VISA Friendsgiving 2026",
       meta: "November 25, 2026 · 6–9 PM",
       summary:
-        "Members brought dishes to share, and a shared Thanksgiving meal made it easier to meet someone new.",
+        "A seat at the Friendsgiving table was a chance to meet someone new.",
       paragraphs: [
-        "For students spending Thanksgiving far from home, Friendsgiving offered a place to sit down with people outside class. Members brought dishes to share, and the meal gave new and returning friends an easy way to start talking.",
+        "Sharing a meal made introductions easy at VISA UCR’s Friendsgiving. Members brought dishes to share, from pizza to fried chicken. For anyone spending Thanksgiving far from home, there was a whole table of people to talk to.",
         "The gathering continued with games and prizes. Around the table and between rounds, students had time to meet one another and celebrate together.",
       ],
       highlights: [
@@ -83,9 +83,9 @@ export const events: ClubEvent[] = [
       title: "VISA Friendsgiving 2026",
       meta: "25 tháng 11 năm 2026 · 18:00–21:00",
       summary:
-        "Các thành viên mang món ăn đến góp chung, cùng ngồi lại bên bàn tiệc Lễ Tạ ơn và làm quen với bạn mới.",
+        "Ngồi vào bàn tiệc Friendsgiving là có dịp làm quen với bạn mới.",
       paragraphs: [
-        "Với những bạn đón Lễ Tạ ơn xa nhà, Friendsgiving là dịp ngồi lại cùng mọi người ngoài giờ học. Các thành viên mang món ăn đến góp chung, để bạn mới và bạn cũ dễ bắt chuyện bên bàn tiệc.",
+        "Ở buổi Friendsgiving của VISA UCR, cùng ăn một bữa là đã có chuyện để làm quen. Các thành viên mang món ăn đến góp chung, từ pizza đến gà rán. Với những bạn đón Lễ Tạ ơn xa nhà, quanh bàn lúc nào cũng có người để trò chuyện.",
         "Sau bữa ăn, mọi người cùng chơi trò chơi và nhận phần thưởng. Giữa những lượt chơi, các bạn có thêm thời gian làm quen và đón mừng ngày lễ cùng nhau.",
       ],
       highlights: [
@@ -105,12 +105,11 @@ export const events: ClubEvent[] = [
     slug: "tabling-2026",
     date: "2026",
     cover: {
-      src: "/event-tabling-2026-group.jpg",
+      src: "/club-preview/tabling-900.webp",
       width: 900,
-      height: 1200,
-      objectPosition: "center 35%",
-      alt: { en: "Visitors pose with a handmade VISA UCR photo frame at an outdoor campus booth", vi: "Khách tham quan tạo dáng cùng khung ảnh VISA UCR tự làm tại gian hàng ngoài trời" },
-      caption: { en: "A handmade frame invited visitors to stop for a photo", vi: "Khung ảnh tự làm mời khách ghé lại chụp hình" },
+      height: 600,
+      alt: { en: "Two students holding a handmade VISA frame in front of a purple canopy", vi: "Hai bạn cùng cầm khung ảnh VISA tự làm trước mái lều màu tím" },
+      caption: { en: "A keepsake from the VISA table at UC Riverside", vi: "Một tấm hình kỷ niệm ở gian hàng VISA tại UC Riverside" },
     },
     photos: [
       {
@@ -137,7 +136,7 @@ export const events: ClubEvent[] = [
     en: {
       title: "Tabling 2026",
       meta: "2026 · UC Riverside",
-      summary: "VISA UCR met students at its campus table and invited visitors to take photos with the club’s handmade frame.",
+      summary: "Students stopped by the VISA table to meet the Vietnamese student community at UCR.",
       paragraphs: [
         "VISA UCR set up alongside other campus organizations for Tabling 2026. Students stopping by could meet club members and learn more about the Vietnamese student community at UCR.",
         "The club brought a handmade photo frame to the table. Visitors took turns posing with it, leaving the club with a record of the people who stopped to say hello.",
@@ -148,7 +147,7 @@ export const events: ClubEvent[] = [
     vi: {
       title: "Gian hàng VISA UCR 2026",
       meta: "2026 · UC Riverside",
-      summary: "VISA UCR gặp gỡ sinh viên tại gian hàng trong trường và mời các bạn chụp hình cùng khung ảnh do hội tự làm.",
+      summary: "Các bạn ghé gian hàng VISA để làm quen với cộng đồng sinh viên Việt tại UCR.",
       paragraphs: [
         "Trong buổi Tabling 2026, VISA UCR mở gian hàng cùng các hội sinh viên khác trong trường. Các bạn ghé qua có dịp làm quen với thành viên của hội và tìm hiểu thêm về cộng đồng sinh viên Việt tại UCR.",
         "Hội mang theo một khung ảnh tự làm để các bạn chụp hình. Những tấm ảnh lưu lại khoảnh khắc của các bạn đã ghé gian hàng chào hỏi và làm quen.",
@@ -213,11 +212,11 @@ export const events: ClubEvent[] = [
       ],
       alt: "Star lanterns and colorful paper lanterns beside rows of wrapped mooncakes",
       detailAlt: "A volunteer arranging star lanterns on the festival backdrop",
-      caption: "Getting ready for Full Moon Festival Night",
+      caption: "Volunteers and guests at the Mid-Autumn celebration in Ho Chi Minh City",
     },
     vi: {
       title: "Đêm Hội Trăng Rằm",
-      meta: "15 tháng 9, 2026 · Thành phố Hồ Chí Minh",
+      meta: "15 tháng 9 năm 2026 · Thành phố Hồ Chí Minh",
       summary:
         "Các bạn tình nguyện viên trao bánh Trung Thu và lồng đèn, mang niềm vui Tết Đoàn viên đến những người cần được sẻ chia.",
       paragraphs: [
@@ -233,13 +232,26 @@ export const events: ClubEvent[] = [
       ],
       alt: "Đèn ông sao và đèn giấy nhiều màu bên những hàng bánh Trung Thu đã gói sẵn",
       detailAlt: "Một tình nguyện viên đang treo đèn ông sao lên phông sân khấu",
-      caption: "Chuẩn bị cho Đêm Hội Trăng Rằm",
+      caption: "Tình nguyện viên và khách tham dự Đêm Hội Trăng Rằm tại Thành phố Hồ Chí Minh",
     },
   },
 {
     art: "gathering",
     slug: "tet-with-the-consulate-2026",
     date: "2026",
+    cover: {
+      src: "/club-preview/gathering-900.webp",
+      width: 900,
+      height: 600,
+      alt: {
+        en: "Five guests at a red Mừng Xuân Quê Hương backdrop with flags",
+        vi: "Năm người trước phông đỏ Mừng Xuân Quê Hương bên những lá cờ",
+      },
+      caption: {
+        en: "Community archive · Mừng Xuân Quê Hương. The photo’s link to the Consulate event is unconfirmed.",
+        vi: "Ảnh cộng đồng · Mừng Xuân Quê Hương. Chưa xác nhận ảnh được chụp tại buổi gặp mặt của Tổng Lãnh sự quán.",
+      },
+    },
     en: {
       title: "Tết with the Consulate",
       meta: "2026 · Year of the Horse",
@@ -247,7 +259,7 @@ export const events: ClubEvent[] = [
         "VISA UCR representatives joined Vietnamese community members from across California to welcome the Year of the Horse.",
       paragraphs: [
         "At the start of the Year of the Horse, VISA UCR representatives joined the New Year gathering hosted by the Consulate General of Vietnam in San Francisco. They heard from Consul General Hoàng Anh Tuấn and met members of Vietnamese communities across California.",
-        "The gathering gave the representatives a chance to share their experience as international students and meet Vietnamese community members beyond campus. The red Mừng Xuân Quê Hương image in this archive is a community photo; its connection to the Consulate gathering is not documented.",
+        "It was a chance to talk about studying abroad with people beyond campus and meet people from different Vietnamese communities across California.",
       ],
       highlights: [
         "Consular and community engagement",
@@ -266,7 +278,7 @@ export const events: ClubEvent[] = [
         "Đại diện VISA UCR cùng cộng đồng người Việt tại California gặp gỡ đầu năm và đón xuân Bính Ngọ.",
       paragraphs: [
         "Đầu xuân Bính Ngọ 2026, đại diện VISA UCR tham dự buổi gặp mặt do Tổng Lãnh sự quán Việt Nam tại San Francisco tổ chức. Các bạn lắng nghe Tổng Lãnh sự Hoàng Anh Tuấn chia sẻ và gặp gỡ cộng đồng người Việt từ nhiều nơi ở California.",
-        "Buổi gặp mặt là dịp để các bạn chia sẻ trải nghiệm du học và làm quen với cộng đồng người Việt bên ngoài khuôn viên trường. Ảnh phông đỏ Mừng Xuân Quê Hương trong kho lưu trữ là ảnh cộng đồng; tư liệu hiện có chưa xác nhận ảnh này được chụp tại buổi gặp với Lãnh sự quán.",
+        "Các bạn có dịp kể chuyện du học và làm quen với bà con người Việt từ nhiều nơi ở California.",
       ],
       highlights: [
         "Giao lưu với Tổng Lãnh sự quán và cộng đồng",
@@ -283,6 +295,7 @@ export const events: ClubEvent[] = [
     art: "lanterns",
     slug: "tet-ve-nha-6",
     detailArt: "speakers",
+    date: "2026",
     photos: [
       {
         src: "/event-tet-ve-nha-6-1.jpg",
@@ -379,12 +392,12 @@ export const events: ClubEvent[] = [
     ],
     en: {
       title: "Tết Về Nhà 6",
-      meta: "Lunar New Year · Irvine",
+      meta: "Lunar New Year 2026 · Irvine",
       summary:
-        "At Tết Về Nhà 6 in Irvine, Vietnamese students, families, and community members shared familiar Tết traditions.",
+        "Students and families came together in Irvine for a lion dance and a Lunar New Year meal.",
       paragraphs: [
         "Tết Về Nhà 6 brought the Vietnamese community together in Irvine for Lunar New Year. Guests caught up over food, watched a lion dance, and posed for a group photo that brought children and adults into the same frame.",
-        "For students spending Tết away from family, sharing those traditions brought some of the warmth of home to the celebration. The available recap confirms Irvine, but does not give the exact date, venue, or VISA UCR’s organizing role.",
+        "There was a little bit of Riverside in Irvine, too. The program included an introduction to VISAnet at UCR. For students away from home, the lion dance and a meal together made it feel like Tết.",
       ],
       highlights: [
         "Vietnamese traditions",
@@ -399,12 +412,12 @@ export const events: ClubEvent[] = [
     },
     vi: {
       title: "Tết Về Nhà 6",
-      meta: "Tết Nguyên đán · Irvine",
+      meta: "Tết Nguyên đán 2026 · Irvine",
       summary:
-        "Tại Irvine, những người con xa quê cùng đón Tết bên những món ăn quen thuộc và những câu chuyện về nhà.",
+        "Các bạn sinh viên và gia đình cùng xem múa lân và ăn bữa cơm ngày Tết tại Irvine.",
       paragraphs: [
         "Tết Về Nhà 6 là dịp để sinh viên, gia đình và cộng đồng người Việt sum họp tại Irvine. Mọi người trò chuyện bên bàn ăn, xem múa lân rồi cùng chụp ảnh, có cả người lớn lẫn trẻ nhỏ.",
-        "Với những bạn đón Tết xa gia đình, được cùng nhau gìn giữ phong tục quen thuộc cũng mang lại cảm giác ấm áp như ở nhà. Tư liệu hiện có xác nhận địa điểm chung là Irvine nhưng chưa ghi ngày, địa điểm tổ chức cụ thể hay vai trò tổ chức của VISA UCR.",
+        "Ngay giữa Irvine cũng có một chút Riverside, với phần giới thiệu VISAnet tại UCR. Với các bạn xa nhà, xem múa lân rồi ngồi ăn cùng nhau là thấy Tết về.",
       ],
       highlights: [
         "Phong tục Việt Nam",
@@ -446,10 +459,10 @@ export const events: ClubEvent[] = [
     en: {
       title: "UCR Admitted Student Celebration 2026",
       meta: "2026 · Vietnam",
-      summary: "The 2026 archive shows admitted students and guests gathered beside UCR letters in Vietnam.",
+      summary: "UCR welcomed a new group of future Highlanders in Vietnam.",
       paragraphs: [
-        "Guests posed for a group photo beside large UCR letters at the 2026 celebration.",
-        "The photo archive also includes a Scotty the Bear cutout and UCR information materials. The city, presentation details, and VISA UCR’s involvement are not confirmed in the available notes.",
+        "At UCR’s welcome in Vietnam, admitted students had a chance to meet others making the same decision about Riverside. Students could browse UCR materials and get to know Scotty the Bear, the university’s mascot.",
+        "One little detail tied the group together. Students held up signs that read “Future Highlanders,” the name for prospective members of the UCR community.",
       ],
       highlights: ["Admitted students", "Group portrait", "Highlander spirit"],
       alt: "Guests pose for a group photo beside large UCR letters at the 2026 celebration",
@@ -457,12 +470,12 @@ export const events: ClubEvent[] = [
     vi: {
       title: "Gặp mặt học sinh trúng tuyển UCR 2026",
       meta: "2026 · Việt Nam",
-      summary: "Ảnh lưu trữ năm 2026 ghi lại buổi gặp mặt học sinh trúng tuyển và khách mời bên chữ UCR tại Việt Nam.",
+      summary: "UCR chào đón các bạn vừa trúng tuyển tại Việt Nam.",
       paragraphs: [
-        "Khách tham dự chụp ảnh chung bên cạnh những chữ cái UCR tại buổi gặp mặt năm 2026.",
-        "Kho ảnh còn có mô hình gấu Scotty và tài liệu về UCR. Tư liệu hiện có chưa xác nhận thành phố, nội dung thuyết trình hay sự tham gia của VISA UCR.",
+        "Tại buổi gặp mặt ở Việt Nam, các bạn vừa trúng tuyển có dịp làm quen với những người cũng đang cân nhắc đến Riverside. Các bạn có thể xem tài liệu về UCR và làm quen với gấu Scotty, linh vật của trường.",
+        "Các bạn cùng giơ cao những tấm bảng “Future Highlanders”. Đó là cách UCR gọi những thành viên tương lai của cộng đồng Highlander.",
       ],
-      highlights: ["Tân sinh viên", "Ảnh chụp chung", "Tinh thần Highlander"],
+      highlights: ["Học sinh trúng tuyển", "Ảnh chụp chung", "Tinh thần Highlander"],
       alt: "Khách tham dự chụp ảnh chung cạnh các chữ cái UCR tại buổi gặp gỡ năm 2026",
     },
   },
@@ -480,7 +493,7 @@ export const events: ClubEvent[] = [
           en: "Guests sit at round tables facing a presentation at the 2025 celebration",
           vi: "Khách ngồi quanh các bàn tròn và theo dõi phần trình bày tại buổi gặp gỡ năm 2025",
         },
-        caption: { en: "Guests listen during the campus presentation", vi: "Khách tham dự lắng nghe phần giới thiệu về trường" },
+        caption: { en: "The UCR team introduction in Ho Chi Minh City", vi: "Phần giới thiệu đội ngũ UCR tại Thành phố Hồ Chí Minh" },
       },
     ],
     en: {
@@ -488,8 +501,8 @@ export const events: ClubEvent[] = [
       meta: "2025 · Ho Chi Minh City",
       summary: "UCR welcomed admitted students at a 2025 gathering in Ho Chi Minh City.",
       paragraphs: [
-        "At UCR’s 2025 Admitted Student Celebration in Ho Chi Minh City, guests gathered for a campus presentation. The available notes do not record the questions students asked.",
-        "Attendees also posed with UCR signs in front of the event backdrop, leaving a student-facing photo of the gathering.",
+        "In Ho Chi Minh City, UCR gave admitted students a chance to put faces to names. The campus presentation introduced the team, with a photo and role for each person on the “Our Team” slide.",
+        "For students getting to know a university across the Pacific, the people behind the name were right there in the room. Guests gathered around tables and took photos together.",
       ],
       highlights: ["Admitted students", "Campus presentation", "UCR photo booth"],
       alt: "Five guests hold UCR signs in front of the 2025 celebration backdrop",
@@ -499,10 +512,10 @@ export const events: ClubEvent[] = [
       meta: "2025 · Thành phố Hồ Chí Minh",
       summary: "Buổi gặp mặt học sinh trúng tuyển UCR năm 2025 diễn ra tại Thành phố Hồ Chí Minh.",
       paragraphs: [
-        "Tại buổi gặp mặt học sinh trúng tuyển UCR năm 2025 ở Thành phố Hồ Chí Minh, khách tham dự nghe giới thiệu về trường. Tư liệu hiện có không ghi lại các câu hỏi của học sinh.",
-        "Các bạn cũng chụp ảnh với những tấm bảng UCR trước phông sự kiện, lưu lại khoảnh khắc của buổi gặp mặt.",
+        "Tại Thành phố Hồ Chí Minh, các bạn vừa trúng tuyển được làm quen với đội ngũ của UCR. Trong phần giới thiệu về trường, slide “Our Team” có hình và vai trò của từng người.",
+        "Ngôi trường bên kia Thái Bình Dương bỗng gần hơn khi các bạn có dịp gặp trực tiếp đại diện UCR. Mọi người ngồi quanh những chiếc bàn tròn và cùng chụp hình kỷ niệm.",
       ],
-      highlights: ["Tân sinh viên", "Giới thiệu về trường", "Chụp ảnh cùng bảng UCR"],
+      highlights: ["Học sinh trúng tuyển", "Giới thiệu về trường", "Chụp ảnh cùng bảng UCR"],
       alt: "Năm người cầm bảng UCR và chụp ảnh trước phông sự kiện năm 2025",
     },
   },
@@ -520,6 +533,7 @@ export const events: ClubEvent[] = [
           en: "A speaker addresses seated guests at the 2024 celebration",
           vi: "Một diễn giả phát biểu trước khách tham dự buổi chúc mừng năm 2024",
         },
+        caption: { en: "A welcome for admitted students in Vietnam, 2024", vi: "Chào đón học sinh trúng tuyển UCR tại Việt Nam năm 2024" },
       },
     ],
     en: {
@@ -527,8 +541,8 @@ export const events: ClubEvent[] = [
       meta: "2024 · Vietnam",
       summary: "UCR celebrated newly admitted students at its 2024 Vietnam gathering.",
       paragraphs: [
-        "The archive shows guests gathered for UC Riverside’s 2024 Admitted Student Celebration in Vietnam. The city and speaker are not identified in the available event notes.",
-        "Attendees listened to a speaker and came together for a group photo in front of the UCR stage.",
+        "For students in Vietnam, UCR’s 2024 celebration was an opportunity to celebrate their admission with others who had heard the same good news.",
+        "Guests gathered to hear a speaker, then made room for one another for a group photo. With UCR pennants and signs in hand, the celebration felt a little like a campus welcome in Vietnam.",
       ],
       highlights: ["Admitted students", "Guest remarks", "Group portrait"],
       alt: "Guests pose together in front of the blue UCR Admitted Student Celebration backdrop",
@@ -538,10 +552,10 @@ export const events: ClubEvent[] = [
       meta: "2024 · Việt Nam",
       summary: "UCR chúc mừng các bạn mới trúng tuyển tại buổi gặp gỡ ở Việt Nam năm 2024.",
       paragraphs: [
-        "Ảnh lưu trữ ghi lại buổi chúc mừng các bạn trúng tuyển UC Riverside năm 2024 tại Việt Nam.",
-        "Khách tham dự lắng nghe phần chia sẻ rồi cùng chụp ảnh trước sân khấu UCR. Tư liệu hiện có chưa ghi thành phố hoặc tên diễn giả.",
+        "Trong buổi gặp mặt năm 2024 tại Việt Nam, các bạn có dịp chia sẻ niềm vui trúng tuyển với những người cũng vừa nhận được tin vui từ UCR.",
+        "Sau phần chia sẻ của diễn giả, mọi người đứng sát lại để chụp hình chung. Những lá cờ và tấm bảng UCR khiến buổi đón mừng ngay ở Việt Nam mang chút không khí của trường.",
       ],
-      highlights: ["Tân sinh viên", "Chia sẻ tại sự kiện", "Ảnh chụp chung"],
+      highlights: ["Học sinh trúng tuyển", "Chia sẻ tại sự kiện", "Ảnh chụp chung"],
       alt: "Khách tham dự chụp ảnh chung trước phông xanh của buổi chúc mừng tân sinh viên UCR",
     },
   },
@@ -554,19 +568,19 @@ export const events: ClubEvent[] = [
       meta: "Vietnam · Education fair",
       summary: "Visitors met UCR at an AAE education fair in Vietnam.",
       paragraphs: [
-        "UCR was represented at the AAE Education Fair. The archive photo shows a one-on-one conversation at the university’s table.",
-        "The photo preserves one moment of the fair: a visitor and a representative talking across the UCR table. The archive does not identify the fair’s city, date, or discussion topics.",
+        "At the AAE Education Fair in Vietnam, students could go straight to the UC Riverside table and talk with a university representative.",
+        "With so many schools to explore, it helped to have a place to pause. Visitors could look through UCR materials and ask their own questions one on one.",
       ],
       highlights: ["Education fair", "One-on-one conversations", "UC Riverside information"],
-      alt: "A visitor in a pink jacket talks with a UCR representative at the education fair",
+      alt: "A visitor in a pink hoodie talks with a UCR representative at the education fair",
     },
     vi: {
       title: "Triển lãm giáo dục AAE",
       meta: "Việt Nam · Triển lãm giáo dục",
       summary: "Khách tham dự gặp gỡ đại diện UCR tại triển lãm giáo dục AAE ở Việt Nam.",
       paragraphs: [
-        "UCR có mặt tại triển lãm giáo dục AAE. Ảnh lưu trữ ghi lại một cuộc trò chuyện trực tiếp tại bàn thông tin của trường.",
-        "Ảnh lưu giữ một khoảnh khắc tại hội chợ: khách tham quan trò chuyện với đại diện UCR bên bàn thông tin. Tư liệu chưa ghi thành phố, ngày tổ chức hay chủ đề trao đổi.",
+        "Tại triển lãm giáo dục AAE ở Việt Nam, các bạn có thể đến thẳng bàn của UC Riverside để trò chuyện với đại diện trường.",
+        "Giữa nhiều gian hàng, bàn UCR là chỗ để các bạn dừng chân, xem tài liệu và hỏi riêng những điều mình đang quan tâm.",
       ],
       highlights: ["Triển lãm giáo dục", "Trao đổi trực tiếp", "Thông tin về UC Riverside"],
       alt: "Một bạn mặc áo khoác hồng trò chuyện với đại diện UCR tại triển lãm giáo dục",
@@ -593,8 +607,8 @@ export const events: ClubEvent[] = [
       meta: "Vietnam · School outreach",
       summary: "UCR representatives met students during school visits in Hanoi and Ho Chi Minh City.",
       paragraphs: [
-        "The archive photos identify UCR outreach at Concordia International School Hanoi and Saigon South International School. The dates are not documented here; these are UCR outreach photos, and the available notes do not establish VISA UCR participation.",
-        "Students could stop by the UCR table, browse materials, and talk with a representative.",
+        "UC Riverside brought its information table to Concordia International School Hanoi in Hanoi and Saigon South International School in Ho Chi Minh City.",
+        "Students could pick up materials and talk with a UCR representative right at school. For anyone just starting to explore Riverside, that first conversation could happen close to home.",
       ],
       highlights: ["School visits", "Student conversations", "UCR information"],
       alt: "Visitors stop at a UCR information table at Concordia International School Hanoi",
@@ -604,8 +618,8 @@ export const events: ClubEvent[] = [
       meta: "Việt Nam · Gặp gỡ học sinh",
       summary: "Đại diện UCR gặp gỡ học sinh tại các trường ở Hà Nội và Thành phố Hồ Chí Minh.",
       paragraphs: [
-        "Ảnh lưu trữ ghi lại hoạt động tiếp cận của UCR tại Trường Quốc tế Concordia Hà Nội và Trường Quốc tế Nam Sài Gòn. Tư liệu này chưa ghi ngày diễn ra và chưa xác nhận VISA UCR tham gia.",
-        "Các bạn có thể ghé bàn thông tin, xem tài liệu và trò chuyện với đại diện UCR.",
+        "UC Riverside đến gặp học sinh Trường Quốc tế Concordia tại Hà Nội và Trường Quốc tế Nam Sài Gòn tại Thành phố Hồ Chí Minh.",
+        "Các bạn có thể xem tài liệu và hỏi chuyện đại diện UCR ngay tại trường mình. Với những bạn mới tìm hiểu về Riverside, cuộc trò chuyện đầu tiên ấy diễn ra ngay gần nhà.",
       ],
       highlights: ["Thăm trường", "Trò chuyện với học sinh", "Thông tin về UCR"],
       alt: "Các bạn ghé bàn thông tin UCR tại Trường Quốc tế Concordia Hà Nội",
