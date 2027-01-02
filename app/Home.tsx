@@ -9,6 +9,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { Photo } from "./Photo";
+import { SiteLink } from "./SiteLink";
 import { Collections } from "./Collections";
 import { chapters, copy, sections, type Language } from "./content";
 import { Campus } from "./campus/Campus";
@@ -35,7 +36,7 @@ function Arrow({ turn = 0 }) {
 
 function Brand({ full = false }: { full?: boolean }) {
   return (
-    <a className="brand" href="#home" target="_blank" rel="noopener noreferrer" aria-label="VISA UCR">
+    <SiteLink className="brand" href="#home" aria-label="VISA UCR">
       {full ? (
         <Image src="/visa-ucr.png" alt="Vietnamese International Student Association" width={144} height={144} />
       ) : (
@@ -53,7 +54,7 @@ function Brand({ full = false }: { full?: boolean }) {
           </span>
         </>
       )}
-    </a>
+    </SiteLink>
   );
 }
 
@@ -146,27 +147,28 @@ export default function Home({
   useLayoutEffect(() => {
     const anchor = readingPosition.current;
     if (!anchor) return;
-    window.scrollBy(0, anchor.node.getBoundingClientRect().top - anchor.top);
+    window.scrollBy({
+      top: anchor.node.getBoundingClientRect().top - anchor.top,
+      behavior: "instant",
+    });
     readingPosition.current = null;
   }, [language]);
 
   const links = sections.map((id, index) => (
-    <a
+    <SiteLink
       key={id}
       href={"#" + id}
-      target={id === "events" ? undefined : "_blank"}
-      rel={id === "events" ? undefined : "noopener noreferrer"}
       aria-current={current === id ? "location" : undefined}
     >
       {t.nav[index]}
-    </a>
+    </SiteLink>
   ));
 
   return (
     <>
-      <a className="skip" href="#about">
+      <SiteLink className="skip" href="#about">
         {t.skip}
-      </a>
+      </SiteLink>
       <header
         data-compact={compact}
         onKeyDown={(e) => {
@@ -189,9 +191,9 @@ export default function Home({
           onClick={() => setMenu(false)}
         >
           {links}
-          <a className="mobile-join" href={membershipForm} target="_blank" rel="noopener noreferrer">
+          <SiteLink className="mobile-join" href={membershipForm}>
             {t.join}
-          </a>
+          </SiteLink>
         </nav>
         <div className="controls">
           <div role="group" aria-label={t.language} className="languages">
@@ -226,10 +228,10 @@ export default function Home({
               VI
             </button>
           </div>
-          <a className="short" href={membershipForm} target="_blank" rel="noopener noreferrer">
+          <SiteLink className="short" href={membershipForm}>
             {t.shortJoin}
             <Arrow turn={-45} />
-          </a>
+          </SiteLink>
           <button
             className="toggle"
             ref={trigger}
@@ -297,27 +299,25 @@ export default function Home({
               </h1>
               <p className="description">{t.name}</p>
               <div className="actions">
-                <a className="primary" href={membershipForm} target="_blank" rel="noopener noreferrer">
+                <SiteLink className="primary" href={membershipForm}>
                   {t.join}
                   <Arrow />
-                </a>
-                <a
+                </SiteLink>
+                <SiteLink
                   className="tour"
                   href="https://virtualtour.ucr.edu/"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   aria-label={t.tour + " — " + t.tourLabel}
                 >
                   {t.tour}
                   <Arrow turn={-45} />
-                </a>
+                </SiteLink>
               </div>
             </div>
             <div className="edge">
-              <a className="learn" href="#about" target="_blank" rel="noopener noreferrer">
+              <SiteLink className="learn" href="#about">
                 <Arrow turn={90} />
                 {t.learn}
-              </a>
+              </SiteLink>
               <span>
                 <svg
                   width="17"
@@ -361,9 +361,9 @@ export default function Home({
             </figure>
             <div className="mission-body">
               <p className="prose">{t.story}</p>
-              <a className="text-link" href="#programs" target="_blank" rel="noopener noreferrer">
+              <SiteLink className="text-link" href="#programs">
                 {t.nav[2]} <Arrow turn={90} />
-              </a>
+              </SiteLink>
             </div>
           </section>
         </div>
@@ -401,20 +401,15 @@ export default function Home({
                   </h3>
                   <p className="prose">{body}</p>
                   <div className="chapter-links">
-                    <a
-                      className="text-link"
-                      href={url}
-                      target={url === "#events" ? undefined : "_blank"}
-                      rel={url === "#events" ? undefined : "noopener noreferrer"}
-                    >
+                    <SiteLink className="text-link" href={url}>
                       {label}
                       <Arrow turn={url.startsWith("#") ? 90 : -45} />
-                    </a>
+                    </SiteLink>
                     {link && (
-                      <a className="text-link" href={link} target="_blank" rel="noopener noreferrer">
+                      <SiteLink className="text-link" href={link}>
                         {resource}
                         <Arrow turn={-45} />
-                      </a>
+                      </SiteLink>
                     )}
                   </div>
                 </div>
@@ -439,26 +434,24 @@ export default function Home({
             <p className="prose">{t.invite}</p>
             <p className="status">
               {t.status}{" "}
-              <a href="https://www.instagram.com/visa__ucr/" target="_blank" rel="noopener noreferrer">
+              <SiteLink href="https://www.instagram.com/visa__ucr/">
                 {t.instagram}
-              </a>
+              </SiteLink>
             </p>
-            <a className="primary" href={membershipForm} target="_blank" rel="noopener noreferrer">
+            <SiteLink className="primary" href={membershipForm}>
               {t.apply} <Arrow turn={-45} />
-            </a>
+            </SiteLink>
             <div className="chapter-links">
-              <a className="text-link" href="#events">
+              <SiteLink className="text-link" href="#events">
                 {t.nav[4]} <Arrow turn={-90} />
-              </a>
-              <a
+              </SiteLink>
+              <SiteLink
                 className="text-link"
                 href="https://virtualtour.ucr.edu/"
-                target="_blank"
-                rel="noopener noreferrer"
                 aria-label={t.tour + " — " + t.tourLabel}
               >
                 {t.tour} <Arrow turn={-45} />
-              </a>
+              </SiteLink>
             </div>
           </div>
         </section>
@@ -473,18 +466,18 @@ export default function Home({
             <br />
             Riverside, CA 92521
           </address>
-          <a href="https://campusmap.ucr.edu/" target="_blank" rel="noopener noreferrer">
+          <SiteLink href="https://campusmap.ucr.edu/">
             {t.campusMap} <Arrow turn={-45} />
-          </a>
-          <a href="https://www.instagram.com/visa__ucr/" target="_blank" rel="noopener noreferrer">
+          </SiteLink>
+          <SiteLink href="https://www.instagram.com/visa__ucr/">
             {t.instagram} <Arrow turn={-45} />
-          </a>
+          </SiteLink>
         </div>
         <nav aria-label={t.footer}>{links}</nav>
-        <a href="#home" target="_blank" rel="noopener noreferrer">
+        <SiteLink href="#home">
           {t.back}
           <Arrow turn={-90} />
-        </a>
+        </SiteLink>
       </footer>
     </>
   );

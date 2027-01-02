@@ -11,6 +11,7 @@ import { copy, type Language } from "./content";
 
 import { events, type ClubEvent } from "./events";
 import { Photo } from "./Photo";
+import { SiteLink } from "./SiteLink";
 
 const storyArt = [
   "tabling",
@@ -275,13 +276,9 @@ export function Collections({ language }: { language: Language }) {
           <div className="upcoming">
             <h3>{t.upcoming}</h3>
             <p>{t.empty}</p>
-            <a
-              href="https://www.instagram.com/visa__ucr/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <SiteLink href="https://www.instagram.com/visa__ucr/">
               {t.joinNext}
-            </a>
+            </SiteLink>
           </div>
         }
         after={
